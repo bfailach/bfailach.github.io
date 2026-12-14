@@ -31,7 +31,7 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .steam{animation:rise 2.8s ease-in-out infinite}
 .steam2{animation:rise 2.8s ease-in-out 1.4s infinite}
 .todo:hover{background:#F2C230;color:#161616}
-.mast-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+.mast-row{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:16px 40px}
 .stand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 @media (max-width: 1100px){.stand{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width: 620px){.stand{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}

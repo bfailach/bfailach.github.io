@@ -29,8 +29,10 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .steam{animation:rise 2.8s ease-in-out infinite}
 .steam2{animation:rise 2.8s ease-in-out 1.4s infinite}
 .todo:hover{background:#F2C230;color:#161616}
-.ride{position:fixed;left:0;bottom:24px;width:240px;z-index:50;pointer-events:none;animation:ride 5s linear forwards}
-.bell:hover svg{transform:rotate(-4deg)}
+.mast-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+.stand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+@media (max-width: 1100px){.stand{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 620px){.stand{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .spread{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));perspective:2600px}
 .leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .leaf.open{transform:rotateY(-180deg)}

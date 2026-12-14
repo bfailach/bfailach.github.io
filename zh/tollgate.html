@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tollgate — 第 006 期</title>
+<meta name="claude:search" content="关于 Tollgate 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
+<meta name="description" content="关于 Tollgate 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
+<link rel="alternate" hreflang="en" href="https://bfailach.github.io/tollgate.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/tollgate.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/tollgate.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="site" style="min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; overflow-x: hidden; transition: background-color .6s ease, color .6s ease">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box">
+<header id="top" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--ink)">
+<a href="index.html" style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none">Bryan Failach — 开发者</a>
+<nav aria-label="主导航" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px"><a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">首页</a><a href="issues.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">期号</a><a href="index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px">联系 ↗</a><span style="width: 8px"></span><button type="button" data-act="night" aria-pressed="false" style="min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; font-weight: 500"><span data-theme-label>☾ 夜间版</span></button><span class="langs"><a href="../tollgate.html" lang="en" hreflang="en">EN</a><a href="../es/tollgate.html" lang="es" hreflang="es">ES</a><a href="../zh/tollgate.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></span></nav>
+</header>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 14px 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">
+<a href="issues.html" style="color: var(--ink)">← 全部期号</a><span>专题 · 第 006 期 · 2026 年 12 月</span><span><span data-clock="edition">版</span> · <span data-clock="time">--:--:--</span></span>
+</div>
+
+<div class="spread" style="margin-top: 16px">
+<div class="closed-note" style="border: 2px dashed var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px; text-align: center">
+<div style="width: 96px; height: 96px" aria-hidden="true"><svg viewBox="0 0 120 120" width="72" height="72"><g class="burst" style="transform-origin: 60px 60px"><polygon points="60.0,2.0 69.0,14.9 82.2,6.4 85.6,21.8 101.0,19.0 98.2,34.4 113.6,37.8 105.1,51.0 118.0,60.0 105.1,69.0 113.6,82.2 98.2,85.6 101.0,101.0 85.6,98.2 82.2,113.6 69.0,105.1 60.0,118.0 51.0,105.1 37.8,113.6 34.4,98.2 19.0,101.0 21.8,85.6 6.4,82.2 14.9,69.0 2.0,60.0 14.9,51.0 6.4,37.8 21.8,34.4 19.0,19.0 34.4,21.8 37.8,6.4 51.0,14.9" fill="#D42A1A" stroke="#161616" stroke-width="3" stroke-linejoin="round"/></g><text x="60" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="30" fill="#FFFFFF">新刊！</text><text x="60" y="80" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#FFFFFF">第006期</text></svg></div>
+<p style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1">第 006 期</p>
+<p style="margin: 0; font-size: 17px; color: var(--muted)">封面还合着。翻开它，阅读专题。</p>
+</div>
+<figure style="margin: 0; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #F2C230">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10%"><svg aria-hidden="true" viewBox="0 0 400 320" style="display: block; width: 100%">
+<rect x="0" y="244" width="400" height="60" fill="#161616"/>
+<path d="M0 274 H400" stroke="#F2C230" stroke-width="4" stroke-dasharray="22 16"/>
+<g stroke="#161616" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="14" width="168" height="150" fill="#FFFFFF"/>
+<rect x="246" y="118" width="80" height="126" fill="#FFFFFF"/>
+<rect x="236" y="100" width="100" height="22" fill="#D42A1A"/>
+<rect x="258" y="138" width="56" height="40" fill="#2E5BBA"/>
+<rect x="340" y="132" width="26" height="54" rx="6" fill="#161616"/>
+<rect x="236" y="198" width="14" height="46" fill="#161616"/>
+<rect x="32" y="200" width="212" height="14" fill="#FFFFFF"/>
+<rect x="18" y="232" width="92" height="40" rx="8" fill="#FFFFFF"/>
+<rect x="124" y="232" width="92" height="40" rx="8" fill="#FFFFFF"/>
+</g>
+<g fill="#D42A1A"><rect x="48" y="201.5" width="22" height="11"/><rect x="92" y="201.5" width="22" height="11"/><rect x="136" y="201.5" width="22" height="11"/><rect x="180" y="201.5" width="22" height="11"/><rect x="222" y="201.5" width="20" height="11"/></g>
+<circle cx="353" cy="146" r="8" fill="#D42A1A"/><circle cx="353" cy="172" r="8" fill="#3A3A3A"/>
+<text x="286" y="116" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="15" fill="#FFFFFF">安全门禁</text>
+<g font-family="DM Mono, monospace" font-size="14" fill="#161616">
+<text x="28" y="42">✓ 单元测试</text>
+<text x="28" y="66">✓ gitleaks</text>
+<text x="28" y="90">✓ semgrep</text>
+<text x="28" y="114">✓ checkov</text>
+<text x="28" y="138" fill="#D42A1A" font-weight="600">✗ pip-audit</text>
+</g>
+<g font-family="DM Mono, monospace" font-size="13" fill="#161616" text-anchor="middle">
+<text x="64" y="257">3f9a2c</text><text x="170" y="257">7be204</text>
+</g>
+<rect x="120" y="146" width="112" height="30" rx="6" fill="#D42A1A" stroke="#161616" stroke-width="3"/>
+<path d="M162 176 l8 14 l8 -14" fill="#D42A1A" stroke="#161616" stroke-width="3" stroke-linejoin="round"/>
+<text x="176" y="167" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="15" fill="#FFFFFF">密钥泄露！</text>
+</svg></div>
+<span style="position: absolute; top: 20px; right: 20px; background: #161616; color: #FFFFFF; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; padding: 4px 8px">第 1 页</span>
+<figcaption style="position: absolute; left: 20px; bottom: 20px; max-width: 74%; background: #FFFFFF; color: #161616; font-size: 14px; line-height: 1.4; padding: 8px 12px">图 1 — 带有泄露密钥的提交，门禁不会抬杆</figcaption>
+</figure>
+<div class="leaf" id="leaf">
+<div class="face front"><article class="cover" style="width: 100%; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; background: #F2C230; overflow: hidden; box-sizing: border-box; padding: clamp(18px, 1.9vw, 28px); display: flex; flex-direction: column; justify-content: space-between">
+<svg aria-hidden="true" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M-40 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M4 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M48 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M92 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M136 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M180 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M224 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M268 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M312 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/></svg><div style="position: absolute; left: 50%; top: 30cqw; width: 66cqw; transform: translateX(-50%)"><svg aria-hidden="true" viewBox="0 0 400 320" style="display: block; width: 100%">
+<rect x="0" y="244" width="400" height="60" fill="#161616"/>
+<path d="M0 274 H400" stroke="#F2C230" stroke-width="4" stroke-dasharray="22 16"/>
+<g stroke="#161616" stroke-width="3" stroke-linejoin="round">
+<rect x="14" y="14" width="168" height="150" fill="#FFFFFF"/>
+<rect x="246" y="118" width="80" height="126" fill="#FFFFFF"/>
+<rect x="236" y="100" width="100" height="22" fill="#D42A1A"/>
+<rect x="258" y="138" width="56" height="40" fill="#2E5BBA"/>
+<rect x="340" y="132" width="26" height="54" rx="6" fill="#161616"/>
+<rect x="236" y="198" width="14" height="46" fill="#161616"/>
+<rect x="32" y="200" width="212" height="14" fill="#FFFFFF"/>
+<rect x="18" y="232" width="92" height="40" rx="8" fill="#FFFFFF"/>
+<rect x="124" y="232" width="92" height="40" rx="8" fill="#FFFFFF"/>
+</g>
+<g fill="#D42A1A"><rect x="48" y="201.5" width="22" height="11"/><rect x="92" y="201.5" width="22" height="11"/><rect x="136" y="201.5" width="22" height="11"/><rect x="180" y="201.5" width="22" height="11"/><rect x="222" y="201.5" width="20" height="11"/></g>
+<circle cx="353" cy="146" r="8" fill="#D42A1A"/><circle cx="353" cy="172" r="8" fill="#3A3A3A"/>
+<text x="286" y="116" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="15" fill="#FFFFFF">安全门禁</text>
+<g font-family="DM Mono, monospace" font-size="14" fill="#161616">
+<text x="28" y="42">✓ 单元测试</text>
+<text x="28" y="66">✓ gitleaks</text>
+<text x="28" y="90">✓ semgrep</text>
+<text x="28" y="114">✓ checkov</text>
+<text x="28" y="138" fill="#D42A1A" font-weight="600">✗ pip-audit</text>
+</g>
+<g font-family="DM Mono, monospace" font-size="13" fill="#161616" text-anchor="middle">
+<text x="64" y="257">3f9a2c</text><text x="170" y="257">7be204</text>
+</g>
+<rect x="120" y="146" width="112" height="30" rx="6" fill="#D42A1A" stroke="#161616" stroke-width="3"/>
+<path d="M162 176 l8 14 l8 -14" fill="#D42A1A" stroke="#161616" stroke-width="3" stroke-linejoin="round"/>
+<text x="176" y="167" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="15" fill="#FFFFFF">密钥泄露！</text>
+</svg></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #161616"><span>第 006 期 · 专题</span><span>2026 年 12 月</span></div>
+<div style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 20cqw; line-height: 0.88; letter-spacing: -0.01em; color: #D42A1A">Bryan</div>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 8.6cqw; line-height: 1; text-transform: uppercase; background: #161616; color: #FFFFFF; padding: 6px 10px"><a href="tollgate.html" style="color: #FFFFFF; text-decoration: none">Tollgate</a></h3>
+<p style="margin: 0; max-width: 85%; background: #FFFFFF; color: #161616; font-size: clamp(14px, 3cqw, 18px); line-height: 1.35; font-weight: 500; padding: 6px 10px">为每次提交设一道安全门</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><a href="tollgate.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #FFFFFF; color: #161616; text-decoration: none; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; font-weight: 500">阅读 ☞</a><a href="https://github.com/bfailach/Tollgate" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #FFFFFF; color: #161616; text-decoration: none; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; font-weight: 500">代码 ↗</a></div>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 4.6cqw; bottom: 4.6cqw; width: 18cqw; height: 18cqw"><svg viewBox="0 0 120 120" width="100%" height="100%"><g class="burst" style="transform-origin: 60px 60px"><polygon points="60.0,2.0 69.0,14.9 82.2,6.4 85.6,21.8 101.0,19.0 98.2,34.4 113.6,37.8 105.1,51.0 118.0,60.0 105.1,69.0 113.6,82.2 98.2,85.6 101.0,101.0 85.6,98.2 82.2,113.6 69.0,105.1 60.0,118.0 51.0,105.1 37.8,113.6 34.4,98.2 19.0,101.0 21.8,85.6 6.4,82.2 14.9,69.0 2.0,60.0 14.9,51.0 6.4,37.8 21.8,34.4 19.0,19.0 34.4,21.8 37.8,6.4 51.0,14.9" fill="#D42A1A" stroke="#161616" stroke-width="3" stroke-linejoin="round"/></g><text x="60" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="30" fill="#FFFFFF">新刊！</text><text x="60" y="80" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#FFFFFF">第006期</text></svg></div>
+<div class="badge" style="position: absolute; top: 30cqw; right: 4.6cqw; width: 22cqw; height: 22cqw; border-radius: 50%; background: #D42A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 12px; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(10px, 2.6cqw, 16px); line-height: 1.05; text-transform: uppercase">Python + GitHub Actions 打造</div>
+</article></div>
+<div class="face back" style="background: var(--card); border: 2px solid var(--ink); box-sizing: border-box; padding: clamp(24px, 3.5vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">封二 · 第 006 期</p>
+<h1 style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 0.92; letter-spacing: -0.01em; color: #D42A1A">Tollgate</h1>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5">为每次提交设一道安全门。在密钥、代码、依赖、基础设施和容器镜像全部检查通过之前，Tollgate 会阻止合并。</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink)">
+<li style="border-bottom: 1px solid var(--ink)"><a href="#problem" style="display: flex; gap: 16px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: var(--ink); text-decoration: none"><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: #D42A1A">01</span><span style="font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 22px; text-transform: uppercase">问题</span></a></li><li style="border-bottom: 1px solid var(--ink)"><a href="#approach" style="display: flex; gap: 16px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: var(--ink); text-decoration: none"><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: #D42A1A">02</span><span style="font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 22px; text-transform: uppercase">思路</span></a></li><li style="border-bottom: 1px solid var(--ink)"><a href="#result" style="display: flex; gap: 16px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: var(--ink); text-decoration: none"><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: #D42A1A">03</span><span style="font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 22px; text-transform: uppercase">成果</span></a></li>
+<li style="border-bottom: 1px solid var(--ink)"><a href="#specs" style="display: flex; gap: 16px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: var(--ink); text-decoration: none"><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: #D42A1A">04</span><span style="font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 800; font-size: 22px; text-transform: uppercase">技术规格</span></a></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="flip-btn" style="margin-top: 20px; display: flex; justify-content: center">
+<button type="button" data-act="open" aria-pressed="false" style="min-height: 48px; padding: 0 24px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 14px; font-weight: 500"><span data-open-label>翻开本期 ☞</span></button>
+</div>
+
+<div style="margin-top: 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<article style="flex: 1 1 600px; max-width: 760px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+<section id="problem" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #D42A1A">01 — 问题</p>
+<h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">代码审查不是万能的</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">泄露的 API 密钥、用 f-string 拼接的 SQL 查询、带已知 CVE 的依赖包、以 root 身份运行的容器、标签可变的云端镜像仓库：每一项都可能通过代码审查并被发布上线。Tollgate 会在合并之前，对每次 push 和 pull request 检查以上所有问题。它保护的应用是一个小型 FastAPI 笔记服务——真正的项目是这条流水线。</p>
+</section>
+<blockquote style="margin: 0; padding: 32px 0; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); position: relative">
+<p style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“提交的 SHA 是改不了的。”</p>
+<footer style="margin-top: 14px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— 摘自 Tollgate README，解释为何每个 action 都要固定版本</footer>
+</blockquote>
+<section id="approach" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #D42A1A">02 — 思路</p>
+<h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">八项检查，一道门禁</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">每次 push 都会运行单元测试、gitleaks 密钥扫描、带自定义规则的 Semgrep、pip-audit，并用 Checkov 和 zizmor 检查基础设施与工作流；随后构建镜像，用 Trivy 扫描，再用 Syft 列出其内容。分支保护只要求一项检查——Security gate，它只有在其他所有检查都通过时才会通过。Actions 固定到提交 SHA，令牌默认只读，GitHub 通过 OIDC 访问 AWS，仓库里不存任何云密钥。</p>
+</section>
+<figure style="margin: 0; border: 2px solid var(--ink); background: var(--card); padding: 20px 24px">
+<ol style="list-style: none; margin: 0; padding: 0"><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">测试</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">pytest</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">密钥</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">gitleaks</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">SAST</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">Semgrep</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">依赖</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">pip-audit</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">IaC + 工作流</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">Checkov, zizmor</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">镜像</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">Trivy</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">SBOM</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">Syft</span></li><li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ink)"><span style="color: #1F6E45; font-weight: 900">✓</span><span style="font-weight: 700">签名</span><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; color: var(--muted)">cosign</span></li></ol>
+<p style="margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 800"><span style="background: #F2C230; color: #161616; border: 2px solid #161616; padding: 6px 12px; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; text-transform: uppercase">安全门禁</span> 八项全部通过才放行，随后镜像推送到 GHCR</p>
+<figcaption style="margin-top: 12px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; color: var(--muted)">图 2 — 流水线：从 push 到签名镜像</figcaption>
+</figure>
+<section id="result" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #D42A1A">03 — 成果</p>
+<h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">埋下五个错误，抓住五个</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">脚本 break-it.sh 会新建一个分支，故意埋下五个错误：f-string 拼接的 SQL 查询、硬编码的 API 密钥、jinja2 2.10、以 root 运行的容器，以及未开启扫描、标签可变的 ECR 仓库。每一个都会让门禁变红。真正合入 main 的镜像会用 cosign 进行无密钥签名并附带 SBOM 发布，扫描结果会出现在仓库的 Code scanning 页面。</p>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">8</span>
+<span style="font-size: 15px; color: var(--muted)">款流水线安全工具</span>
+</div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">5/5</span>
+<span style="font-size: 15px; color: var(--muted)">个埋设错误被拦截</span>
+</div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">1</span>
+<span style="font-size: 15px; color: var(--muted)">项合并必需检查</span>
+</div></div>
+</article>
+<aside id="specs" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="border: 2px solid var(--ink); background: var(--card); padding: 24px; display: flex; flex-direction: column; gap: 16px; position: relative">
+<h2 style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1">技术规格</h2>
+<dl style="margin: 0; border-top: 4px solid var(--ink)"><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">开发</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">独立开发，2026 年 12 月</dd></div><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">App</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">Python、FastAPI、Docker</dd></div><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">CI</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">GitHub Actions、Dependabot</dd></div><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">扫描工具</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">gitleaks、Semgrep、pip-audit、Checkov、zizmor、Trivy</dd></div><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">供应链</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">Syft SBOM、cosign、GHCR</dd></div><div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink)"><dt style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px">云</dt><dd style="margin: 0; font-size: 17px; font-weight: 500">Terraform、AWS ECR、通过 OIDC 的 IAM</dd></div></dl>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="https://github.com/bfailach/Tollgate" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; font-weight: 500">代码 ↗</a><a href="https://github.com/bfailach/Tollgate/actions" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; font-weight: 500">流水线运行记录 ↗</a></div>
+<div aria-hidden="true" style="position: absolute; top: -28px; right: -20px; width: 72px; height: 72px; transform: rotate(10deg)"><svg viewBox="0 0 120 120" width="72" height="72"><g class="burst" style="transform-origin: 60px 60px"><polygon points="60.0,2.0 69.0,14.9 82.2,6.4 85.6,21.8 101.0,19.0 98.2,34.4 113.6,37.8 105.1,51.0 118.0,60.0 105.1,69.0 113.6,82.2 98.2,85.6 101.0,101.0 85.6,98.2 82.2,113.6 69.0,105.1 60.0,118.0 51.0,105.1 37.8,113.6 34.4,98.2 19.0,101.0 21.8,85.6 6.4,82.2 14.9,69.0 2.0,60.0 14.9,51.0 6.4,37.8 21.8,34.4 19.0,19.0 34.4,21.8 37.8,6.4 51.0,14.9" fill="#D42A1A" stroke="#161616" stroke-width="3" stroke-linejoin="round"/></g><text x="60" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="75%" font-weight="900" font-size="30" fill="#FFFFFF">新刊！</text><text x="60" y="80" text-anchor="middle" font-family="DM Mono, monospace" font-size="12" fill="#FFFFFF">第006期</text></svg></div>
+</div>
+<div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">编者附注</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">下期预告：做 Tollgate 教会了我什么。</p>
+</div>
+</aside>
+</div>
+
+<a href="cyberdeck.html" style="margin-top: 120px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: clamp(28px, 4vw, 48px); background: #161616; color: #F2C230; text-decoration: none; position: relative; overflow: hidden">
+<span style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">下一期 ☞</span><span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: 0.9">第 005 期</span><span style="font-size: 20px">Cyberdeck — 重制《赛博朋克 2077》的入侵协议</span></span>
+<span aria-hidden="true" style="width: 96px; height: 96px"><svg viewBox="0 0 72 72" width="72" height="72"><circle cx="36" cy="36" r="33" fill="#FFFFFF" stroke="#161616" stroke-width="2.5"/><rect x="15" y="21" width="42" height="31" rx="4" fill="#161616" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 31 l7 5.5 -7 5.5" fill="none" stroke="#F2C230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 43 h11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></span>
+</a>
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 120px; padding: 28px 0 48px; font-size: 12px; border-top: 4px solid var(--ink); font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase">
+<span>Bryan Failach — 开发者作品集</span><span>字体：Abril Fatface、Archivo、DM Mono</span><span>© 2026</span>
+</footer>
+</div>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

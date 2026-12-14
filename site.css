@@ -4,9 +4,11 @@
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{background:var(--paper)}
 :focus-visible{outline:3px solid #D42A1A;outline-offset:3px}
-[data-act=todo][aria-pressed=true] .todo-text{text-decoration:line-through;opacity:.6}
 [data-filter][aria-pressed=true]{background:var(--ink)!important;color:var(--paper)!important}
 [data-cat].hide{display:none!important}
+.langs{display:flex;gap:2px;margin-left:4px}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-family:'DM Mono',ui-monospace,monospace;font-size:13px;color:var(--ink);text-decoration:none}
+.langs a[aria-current=page]{text-decoration:underline;text-underline-offset:4px;font-weight:500}
 body{margin:0}
 a{color:var(--ink)}a:hover{color:#D42A1A}
 .site{cursor:url(assets/cursor.svg) 4 2, auto}

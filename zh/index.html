@@ -8,12 +8,12 @@
 <meta name="description" content="一份仿照日本 city boy 杂志排版的开发者作品集。六个项目以插画杂志封面呈现，配有实时时钟、滚动新闻条、每周提交记录和夜间版。">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/index.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/index.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/index.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
-<link rel="stylesheet" href="../site.css?v=d89baeb2">
+<link rel="stylesheet" href="../site.css?v=d20056a1">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div class="site" style="min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; overflow-x: hidden; transition: background-color .6s ease, color .6s ease">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); box-sizing: border-box">
+<div class="wrap" style="max-width: 1760px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 80px); box-sizing: border-box">
 <header id="top" class="site-head" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--ink)">
 <a href="#top" class="brand" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none">Bryan Failach<span class="brand-role" style="padding-left: 0.5em">— 开发者</span></a>
 <nav aria-label="主导航" class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px"><a href="issues.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">期号</a><a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">关于</a><a href="#week" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">本周</a><a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px">联系</a></nav>
@@ -22,10 +22,10 @@
 <main id="main" tabindex="-1">
 
 <section aria-label="简介" class="mast-row" style="padding-top: 28px">
-<h1 class="mast" style="margin: 0; display: flex; align-items: flex-end; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(88px, 15.3vw, 220px); letter-spacing: -0.02em; color: #D42A1A"><span class="mast-name" style="display: block; line-height: 1; margin: -0.18em 0 -0.12em">Bryan</span></h1>
-<div style="flex: 1 1 380px; max-width: 640px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<h1 class="mast" style="margin: 0; display: flex; align-items: flex-end; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(88px, 15.3vw, 290px); letter-spacing: -0.02em; color: #D42A1A"><span class="mast-name" style="display: block; line-height: 1; margin: -0.18em 0 -0.12em">Bryan</span></h1>
+<div style="flex: 1 1 380px; max-width: 760px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
 <p style="margin: -0.2em 0 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">第 1 卷 · 第 006 期 · <span data-clock="edition">版</span> · 哥伦比亚 · <span data-clock="time">--:--:--</span></p>
-<p style="margin: 0 0 -0.32em; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.35; font-weight: 500">哥伦比亚软件开发者。我开发商业软件、数据平台、创意工具和安全流水线，并发布到网页、桌面和 Android。</p>
+<p style="margin: 0 0 -0.32em; font-size: clamp(18px, 1.55vw, 28px); line-height: 1.35; font-weight: 500">哥伦比亚软件开发者。我开发商业软件、数据平台、创意工具和安全流水线，并发布到网页、桌面和 Android。</p>
 </div>
 </section>
 <div style="margin-top: 26px; height: 3px; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink)"></div>
@@ -176,7 +176,7 @@
 </div>
 
 <section aria-label="最新一期" style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<article class="cover" style="flex: 1 1 400px; max-width: 520px; min-width: 0; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; background: #F2C230; overflow: hidden; box-sizing: border-box; padding: clamp(18px, 1.9vw, 28px); display: flex; flex-direction: column; justify-content: space-between">
+<article class="cover" style="flex: 1 1 400px; max-width: clamp(520px, 34vw, 640px); min-width: 0; container-type: inline-size; position: relative; aspect-ratio: 3 / 4; background: #F2C230; overflow: hidden; box-sizing: border-box; padding: clamp(18px, 1.9vw, 28px); display: flex; flex-direction: column; justify-content: space-between">
 <svg aria-hidden="true" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M-40 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M4 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M48 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M92 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M136 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M180 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M224 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M268 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/><path d="M312 400 l40 -40 h22 l-40 40 Z" fill="#161616" opacity="0.1"/></svg><div style="position: absolute; left: 50%; top: 30cqw; width: 66cqw; transform: translateX(-50%)"><svg aria-hidden="true" viewBox="0 0 400 320" style="display: block; width: 100%">
 <rect x="0" y="244" width="400" height="60" fill="#161616"/>
 <path d="M0 274 H400" stroke="#F2C230" stroke-width="4" stroke-dasharray="22 16"/>
@@ -334,6 +334,6 @@
 </footer>
 </div>
 </div>
-<script src="../site.js?v=d89baeb2"></script>
+<script src="../site.js?v=d20056a1"></script>
 </body>
 </html>

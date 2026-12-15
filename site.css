@@ -1,5 +1,7 @@
-:root{--paper:#F4F1EA;--ink:#161616;--card:#FBFAF6;--muted:#4A4A4A;--slot:#E5DFD2;color-scheme:light}
-:root.night{--paper:#14161C;--ink:#F1ECE2;--card:#1E2129;--muted:#B5AFA4;--slot:#2A2E38;color-scheme:dark}
+:root{--paper:#F4F1EA;--ink:#161616;--card:#FBFAF6;--muted:#4A4A4A;--slot:#E5DFD2;--red-text:#C42617;color-scheme:light}
+:root.night{--paper:#14161C;--ink:#F1ECE2;--card:#1E2129;--muted:#B5AFA4;--slot:#2A2E38;--red-text:#FF6B57;color-scheme:dark}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:#161616;color:#fff;padding:12px 16px;font-family:'Archivo',system-ui,sans-serif;font-weight:700}
+.skip:focus{top:8px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{background:var(--paper)}
@@ -23,6 +25,11 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
 @keyframes ride{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
 .ticker{animation:tick 45s linear infinite}
+.ticker-wrap:hover .ticker,.ticker-wrap:focus-within .ticker{animation-play-state:paused}
+.ico-play{display:none}
+.still .ico-play{display:block}
+.still .ico-pause{display:none}
+.still *,.still *::before{animation-play-state:paused!important}
 .cover{transition:transform .25s ease, box-shadow .25s ease}
 .cover:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:10px 10px 0 var(--ink)}
 .badge{transform:rotate(-10deg);transition:transform .3s ease}

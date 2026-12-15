@@ -2,9 +2,9 @@
 const root = document.documentElement;
 const lang = (root.lang || 'en').slice(0, 2);
 const ALL = {
-  en: { night: 'Night edition', morning: 'Morning edition', afternoon: 'Afternoon edition', toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues') },
-  es: { night: 'Edición nocturna', morning: 'Edición matutina', afternoon: 'Edición vespertina', toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números') },
-  zh: { night: '夜间版', morning: '早间版', afternoon: '午后版', toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期' },
+  en: { night: 'Night edition', morning: 'Morning edition', afternoon: 'Afternoon edition', toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues'), pause: 'Pause animations', play: 'Play animations' },
+  es: { night: 'Edición nocturna', morning: 'Edición matutina', afternoon: 'Edición vespertina', toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números'), pause: 'Pausar animaciones', play: 'Reanudar animaciones' },
+  zh: { night: '夜间版', morning: '早间版', afternoon: '午后版', toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期', pause: '暂停动画', play: '播放动画' },
 };
 const L = ALL[lang] || ALL.en;
 const pad = (n) => String(n).padStart(2, '0');
@@ -28,7 +28,20 @@ document.querySelectorAll('[data-act=night]').forEach((b) => b.addEventListener(
   paint();
 }));
 
+let still = false;
+try { still = localStorage.getItem('still') === '1'; } catch (e) {}
+const paintStill = () => {
+  root.classList.toggle('still', still);
+  document.querySelectorAll('[data-act=motion]').forEach((b) => { b.setAttribute('aria-pressed', String(still)); b.setAttribute('aria-label', still ? L.play : L.pause); b.title = still ? L.play : L.pause; });
+};
+paintStill();
+document.querySelectorAll('[data-act=motion]').forEach((b) => b.addEventListener('click', () => {
+  still = !still;
+  try { localStorage.setItem('still', still ? '1' : '0'); } catch (e) {}
+  paintStill();
+}));
 const tick = () => {
+  if (still && document.querySelector('[data-clock]').textContent.indexOf('-') < 0) return;
   const d = new Date();
   const h = d.getHours();
   const vals = {
@@ -54,8 +67,17 @@ document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.sho
 const leaf = document.getElementById('leaf');
 if (leaf) {
   const ob = document.querySelector('[data-act=open]');
+  const front = leaf.querySelector('.face.front'), back = leaf.querySelector('.face.back');
+  const narrow = window.matchMedia('(max-width: 900px)');
+  const hide = () => {
+    const open = leaf.classList.contains('open');
+    front.inert = narrow.matches || open;
+    back.inert = !narrow.matches && !open;
+  };
+  narrow.addEventListener('change', hide);
   const set = (open) => {
     leaf.classList.toggle('open', open);
+    hide();
     ob.setAttribute('aria-pressed', String(open));
     ob.querySelector('[data-open-label]').textContent = open ? L.close : L.open;
   };

@@ -54,6 +54,16 @@ const tick = () => {
 tick();
 setInterval(tick, 1000);
 
+const drifts = [...document.querySelectorAll('.margins .drift')];
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+let ticking = false;
+const drift = () => {
+  ticking = false;
+  if (still || calm.matches) return;
+  const y = window.scrollY;
+  drifts.forEach((d, i) => { const k = Number(d.dataset.depth) || 1; d.style.translate = '0 ' + (Math.sin(y / 420 + i * 1.7) * 14 * k).toFixed(1) + 'px'; });
+};
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
 const counts = { all: 6, business: 2, data: 1, creative: 2, security: 1 };
 const fb = document.querySelectorAll('[data-filter]');
 const pick = (f) => {

@@ -32,6 +32,24 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .steam2{animation:rise 2.8s ease-in-out 1.4s infinite}
 .todo:hover{background:#F2C230;color:#161616}
 .mast-row{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:16px 40px}
+.site-head .brand{margin-right:auto}
+.icon-btn:hover{background:#F2C230!important;color:#161616!important}
+@media (max-width: 760px){
+.site-head{gap:4px 8px!important;padding:12px 0 8px!important}
+.site-head .brand{font-size:12px!important;flex:1 1 auto}
+.site-tools{order:2}
+.site-nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:none;padding:0 7px!important}
+.site-nav a:last-child{margin-left:auto}
+.theme-btn{padding:0!important;width:44px}
+.brand-role{display:none}
+.site-nav a{font-size:14px!important}
+.stand .burst-mini{width:42px!important;height:42px!important}
+.theme-btn .lbl{display:none}
+.mast{font-size:31vw!important}
+.mast-name{margin-bottom:0.16em!important}
+}
 .stand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 @media (max-width: 1100px){.stand{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width: 620px){.stand{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}

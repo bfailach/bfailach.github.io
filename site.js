@@ -2,9 +2,9 @@
 const root = document.documentElement;
 const lang = (root.lang || 'en').slice(0, 2);
 const ALL = {
-  en: { night: 'Night edition', morning: 'Morning edition', afternoon: 'Afternoon edition', toDay: '☀ Day edition', toNight: '☾ Night edition', close: '↺ Close the issue', open: 'Open the issue ☞', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues') },
-  es: { night: 'Edición nocturna', morning: 'Edición matutina', afternoon: 'Edición vespertina', toDay: '☀ Edición diurna', toNight: '☾ Edición nocturna', close: '↺ Cerrar el número', open: 'Abrir el número ☞', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números') },
-  zh: { night: '夜间版', morning: '早间版', afternoon: '午后版', toDay: '☀ 日间版', toNight: '☾ 夜间版', close: '↺ 合上本期', open: '翻开本期 ☞', showing: (n) => '共 ' + n + ' 期' },
+  en: { night: 'Night edition', morning: 'Morning edition', afternoon: 'Afternoon edition', toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues') },
+  es: { night: 'Edición nocturna', morning: 'Edición matutina', afternoon: 'Edición vespertina', toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números') },
+  zh: { night: '夜间版', morning: '早间版', afternoon: '午后版', toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期' },
 };
 const L = ALL[lang] || ALL.en;
 const pad = (n) => String(n).padStart(2, '0');
@@ -19,6 +19,8 @@ const paint = () => {
   root.classList.toggle('night', night);
   document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-pressed', String(night)));
   document.querySelectorAll('[data-theme-label]').forEach((s) => { s.textContent = night ? L.toDay : L.toNight; });
+  document.querySelectorAll('[data-theme-icon]').forEach((s) => { s.textContent = night ? '\u2600' : '\u263E'; });
+  document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-label', night ? L.toDay : L.toNight));
 };
 paint();
 document.querySelectorAll('[data-act=night]').forEach((b) => b.addEventListener('click', () => {

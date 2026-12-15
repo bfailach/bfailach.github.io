@@ -7,6 +7,9 @@ body{background:var(--paper)}
 [data-filter][aria-pressed=true]{background:var(--ink)!important;color:var(--paper)!important}
 [data-cat].hide{display:none!important}
 .langs{display:flex;gap:2px;margin-left:4px}
+.ico-sun{display:none}
+:root.night .ico-sun{display:block}
+:root.night .ico-moon{display:none}
 .langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-family:'DM Mono',ui-monospace,monospace;font-size:13px;color:var(--ink);text-decoration:none}
 .langs a[aria-current=page]{text-decoration:underline;text-underline-offset:4px;font-weight:500}
 body{margin:0}

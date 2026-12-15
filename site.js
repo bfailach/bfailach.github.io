@@ -19,7 +19,6 @@ const paint = () => {
   root.classList.toggle('night', night);
   document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-pressed', String(night)));
   document.querySelectorAll('[data-theme-label]').forEach((s) => { s.textContent = night ? L.toDay : L.toNight; });
-  document.querySelectorAll('[data-theme-icon]').forEach((s) => { s.textContent = night ? '\u2600' : '\u263E'; });
   document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-label', night ? L.toDay : L.toNight));
 };
 paint();

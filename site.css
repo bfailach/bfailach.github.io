@@ -31,6 +31,9 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .still .ico-pause{display:none}
 .still *,.still *::before{animation-play-state:paused!important}
 .cover{transition:transform .25s ease, box-shadow .25s ease}
+.cover:has(.cover-hit) > *:not(.cover-hit){pointer-events:none}
+.cover:has(.cover-hit) a,.cover:has(.cover-hit) button{pointer-events:auto}
+.cover-hit{cursor:pointer}
 .cover:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:10px 10px 0 var(--ink)}
 .badge{transform:rotate(-10deg);transition:transform .3s ease}
 .cover:hover .badge{transform:rotate(14deg) scale(1.08)}

@@ -42,6 +42,8 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .steam2{animation:rise 2.8s ease-in-out 1.4s infinite}
 .todo:hover{background:#F2C230;color:#161616}
 .mast-row{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:16px 40px}
+.site-head{position:relative;z-index:3}
+.mast,.mast-name{pointer-events:none}
 .site-head .brand{margin-right:auto}
 .icon-btn:hover{background:#F2C230!important;color:#161616!important}
 @media (max-width: 760px){

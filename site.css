@@ -25,12 +25,6 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
 @keyframes ride{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
 .ticker{animation:tick 45s linear infinite}
-.margins{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;--msz:clamp(52px, calc((100vw - 1280px) / 3.4), 96px)}
-@media (min-width: 1440px){.margins{display:block}}
-@media (max-width: 1599px){.margins .wide{display:none}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
-.margins .bob{animation:float 6s ease-in-out infinite}
-.margins .drift:nth-child(odd) .bob{animation-duration:7.5s}
 .ticker-wrap{z-index:2}
 .ticker-wrap:hover .ticker,.ticker-wrap:focus-within .ticker{animation-play-state:paused}
 .ico-play{display:none}
@@ -91,7 +85,7 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .flip-btn{display:none!important}
 }
 @media (prefers-reduced-motion: reduce){
-.ticker,.burst,.bike,.wheel,.steam,.steam2,.cover:hover .doodle,.margins .bob{animation:none}
+.ticker,.burst,.bike,.wheel,.steam,.steam2,.cover:hover .doodle{animation:none}
 .cover,.badge,.leaf{transition:none}
 .ride{display:none}
 }

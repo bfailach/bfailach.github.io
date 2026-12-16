@@ -54,7 +54,7 @@ const tick = () => {
 tick();
 setInterval(tick, 1000);
 
-const counts = { all: 6, business: 2, data: 1, creative: 2, security: 1 };
+const counts = { all: 7, business: 3, data: 1, creative: 2, security: 1 };
 const fb = document.querySelectorAll('[data-filter]');
 const pick = (f) => {
   fb.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));
@@ -62,7 +62,7 @@ const pick = (f) => {
   document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(counts[f]); });
 };
 fb.forEach((x) => x.addEventListener('click', () => pick(x.dataset.filter)));
-document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(6); });
+document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(counts.all); });
 
 const leaf = document.getElementById('leaf');
 if (leaf) {

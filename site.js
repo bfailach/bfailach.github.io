@@ -54,7 +54,7 @@ const tick = () => {
 tick();
 setInterval(tick, 1000);
 
-const counts = { all: 7, business: 3, data: 1, creative: 2, security: 1 };
+const counts = { all: 8, business: 3, data: 1, creative: 2, security: 2 };
 const fb = document.querySelectorAll('[data-filter]');
 const pick = (f) => {
   fb.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));

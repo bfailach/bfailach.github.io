@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The auditor — 第 008 期</title>
-<meta name="claude:search" content="关于 The auditor 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
 <meta name="description" content="关于 The auditor 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/auditor.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/auditor.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/auditor.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
@@ -91,7 +90,7 @@
 </figure>
 <section id="result" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">03 — 成果</p>
-<h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">设计上无法被反过来攻击内部</h2>
+<h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">为远离私有网络而设计</h2>
 <p style="margin: 0; font-size: 20px; line-height: 1.6">The auditor 要从云账号内部访问陌生人输入的地址。守卫代理处理每一个连接，从浏览器标签页到重定向和 WebSocket：拒绝私有、回环和云元数据地址，只允许 80 和 443 端口，并直接连接它检查过的 IP，使 DNS 重绑定无法替换解析结果。每位访客每小时可审计 3 次，只以加盐哈希识别。一个预埋问题的测试网站在每个 pull request 的 CI 中运行：30 个问题全部检出，6 个内部地址全部拒绝。</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
@@ -114,7 +113,7 @@
 </div>
 <div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">编者附注</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">每位访客每小时可做 3 次审计，每份报告都有自己的链接，所以审计运行时可以关闭标签页。</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">自动报告只是起点，不能代替人工无障碍审查或安全测试。每份报告都有自己的链接，所以审计运行时可以关闭标签页。</p>
 </div>
 </aside>
 </div>

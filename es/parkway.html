@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parkway — Número 003</title>
-<meta name="claude:search" content="Un reportaje de revista sobre Parkway. La portada se abre como una revista de verdad y revela la historia: el problema, el enfoque, los resultados y una ficha técnica.">
 <meta name="description" content="Un reportaje de revista sobre Parkway. La portada se abre como una revista de verdad y revela la historia: el problema, el enfoque, los resultados y una ficha técnica.">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/parkway.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/parkway.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/parkway.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap">
@@ -77,28 +76,28 @@
 <p style="margin: 0; font-size: 20px; line-height: 1.6">En la mayoría de parqueaderos el conductor llega sin saber si hay cupo. El personal lleva entradas y salidas en planillas o de memoria, lo que genera filas en la entrada, espacios asignados dos veces y una cifra de disponibilidad en la que nadie confía. Parkway centraliza ese control, y la propia base de datos impide que un espacio se ocupe dos veces.</p>
 </section>
 <blockquote style="margin: 0; padding: 32px 0; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); position: relative">
-<p style="margin: 0; font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“Cincuenta ingresos simultáneos, diez espacios, cero duplicados.”</p>
-<footer style="margin-top: 14px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— Prueba de concurrencia, del README de Parkway</footer>
+<p style="margin: 0; font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“El conductor sabe si hay espacio antes de llegar.”</p>
+<footer style="margin-top: 14px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— Del README de Parkway</footer>
 </blockquote>
 <section id="approach" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">02 — El enfoque</p>
 <h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">La base de datos avisa a cada pantalla</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">React y Three.js dibujan cada sede en 3D sobre una API de Node.js y Express en TypeScript, respaldada por PostgreSQL. Cuando cambia un espacio, un trigger de la base de datos lanza pg_notify al hacer commit, el backend lo reenvía por WebSocket y cada pantalla abierta se actualiza unos 150 ms después. Para escalar corre como clúster: gateway Nginx, réplicas sin estado, bloqueos en Redis, RabbitMQ con outbox y una réplica de PostgreSQL.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">React y Three.js dibujan cada sede en 3D sobre una API de Node.js y Express en TypeScript, respaldada por PostgreSQL. Cuando cambia un espacio, un trigger de la base de datos lanza pg_notify al hacer commit, el backend lo reenvía por WebSocket y cada pantalla abierta se actualiza unos 150 ms después. Corre en un solo servidor o como clúster, con gateway Nginx, réplicas sin estado, bloqueos en Redis, RabbitMQ con outbox y una réplica de PostgreSQL.</p>
 </section>
 <figure style="margin: 0; border: 2px solid var(--ink); background: var(--card); padding: 12px">
-<img src="../assets/parkway_plan.jpg" alt="Plano 3D de Parkway con un espacio ocupado seleccionado, con la placa, la hora de ingreso y el valor acumulado" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
+<img src="../assets/parkway_plan.jpg" alt="Vista 3D de Parkway de un carro en su espacio, con la placa, la hora de ingreso, el tiempo y el valor acumulado" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
 <figcaption style="margin-top: 12px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted)">Fig. 2 — Registrar la salida de un carro desde el plano 3D</figcaption>
 </figure>
 <section id="result" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">03 — El resultado</p>
 <h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">Probado bajo presión</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">Cincuenta ingresos simultáneos sobre diez espacios: diez aceptados, cuarenta rechazados, sin duplicados. Con 100 usuarios, el percentil 95 fue de 11 ms en consultas y 37 ms en ingresos, en 26.600 solicitudes sin errores. Prophet y una pequeña red neuronal pronostican la ocupación de las próximas 24 horas, y el mismo frontend se publica como app de Android con Capacitor.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">Cincuenta ingresos simultáneos sobre diez espacios: diez aceptados, cuarenta rechazados, sin duplicados. En una prueba de carga con 100 usuarios, hecha en noviembre con todo en un mismo equipo, el percentil 95 fue de 11 ms en consultas y 37 ms en ingresos, en 26.600 solicitudes sin errores. Prophet y una pequeña red neuronal pronostican la ocupación de las próximas 24 horas, y el mismo frontend se publica como app de Android con Capacitor.</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">141</span>
+<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">182</span>
 <span style="font-size: 15px; color: var(--muted)">pruebas automatizadas</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95.3%</span>
+<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95,6 %</span>
 <span style="font-size: 15px; color: var(--muted)">cobertura de líneas de servicios</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">37 ms</span>
@@ -114,7 +113,7 @@
 </div>
 <div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">Nota del editor</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">Las tarifas siguen los topes del Decreto 026 de 2026 y los datos personales, la Ley 1581 de 2012.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">El cobro de una visita nunca supera el tope por minuto del Decreto 026 de 2026. Las cuentas nuevas de cliente se crean con Google.</p>
 </div>
 </aside>
 </div>

@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The auditor — Issue No. 008</title>
-<meta name="claude:search" content="A magazine-style feature on The auditor. The cover flips open like a real magazine to reveal the story: the problem, the approach, the results and a specs sidebar.">
 <meta name="description" content="A magazine-style feature on The auditor. The cover flips open like a real magazine to reveal the story: the problem, the approach, the results and a specs sidebar.">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/auditor.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/auditor.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/auditor.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap">
@@ -91,7 +90,7 @@
 </figure>
 <section id="result" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">03 — The result</p>
-<h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">Built so it can't be turned inward</h2>
+<h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">Built to stay out of private networks</h2>
 <p style="margin: 0; font-size: 20px; line-height: 1.6">The auditor fetches addresses strangers type, from inside a cloud account. A guard proxy handles every connection, from browser tabs to redirects and WebSockets: it refuses private, loopback and cloud-metadata addresses, allows only ports 80 and 443, and connects to the exact IP it checked, so DNS rebinding can't swap the answer. Visitors get 3 audits an hour, known only by a salted hash. A fixture site with planted problems runs in CI on every pull request: 30 of 30 caught, and 6 of 6 internal addresses refused.</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
@@ -114,7 +113,7 @@
 </div>
 <div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">Editor's aside</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">Each visitor gets 3 audits an hour, and every report keeps its own link, so you can close the tab while it runs.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">An automated report is a starting point: it doesn't replace a manual accessibility review or a security test. Every report keeps its own link, so you can close the tab while it runs.</p>
 </div>
 </aside>
 </div>

@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parkway — 第 003 期</title>
-<meta name="claude:search" content="关于 Parkway 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
 <meta name="description" content="关于 Parkway 的杂志式专题。封面像真正的杂志一样翻开，展现完整故事：问题、思路、成果和技术规格。">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/parkway.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/parkway.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/parkway.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
@@ -77,28 +76,28 @@
 <p style="margin: 0; font-size: 20px; line-height: 1.6">在大多数停车场，司机到了才知道有没有车位。工作人员靠纸质表格或记忆登记进出，结果是入口排队、同一车位被分配两次、没人相信的空位数字。Parkway 把这些集中管理，数据库本身就不允许同一车位被占用两次。</p>
 </section>
 <blockquote style="margin: 0; padding: 32px 0; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); position: relative">
-<p style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“50 次同时入场，10 个车位，零重复。”</p>
-<footer style="margin-top: 14px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— 并发测试，摘自 Parkway README</footer>
+<p style="margin: 0; font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“司机到达之前就知道有没有车位。”</p>
+<footer style="margin-top: 14px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— 摘自 Parkway README</footer>
 </blockquote>
 <section id="approach" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">02 — 思路</p>
 <h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">由数据库通知每块屏幕</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">React 和 Three.js 负责把每个场点画成 3D，底层是用 TypeScript 编写、以 PostgreSQL 为存储的 Node.js + Express API。车位状态一变，数据库触发器会在提交时调用 pg_notify，后端通过 WebSocket 转发，所有打开的页面约 150 ms 后刷新。为了扩展，它以集群方式运行：Nginx 网关、无状态副本、Redis 锁、带 outbox 的 RabbitMQ，以及 PostgreSQL 副本。</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">React 和 Three.js 负责把每个场点画成 3D，底层是用 TypeScript 编写、以 PostgreSQL 为存储的 Node.js + Express API。车位状态一变，数据库触发器会在提交时调用 pg_notify，后端通过 WebSocket 转发，所有打开的页面约 150 ms 后刷新。它可以在单台服务器上运行，也可以组成集群：Nginx 网关、无状态副本、Redis 锁、带 outbox 的 RabbitMQ，以及 PostgreSQL 副本。</p>
 </section>
 <figure style="margin: 0; border: 2px solid var(--ink); background: var(--card); padding: 12px">
-<img src="../assets/parkway_plan.jpg" alt="Parkway 3D 平面图，选中一个已占用车位，显示车牌、入场时间和当前费用" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
+<img src="../assets/parkway_plan.jpg" alt="Parkway 的 3D 视图：一辆停在车位上的车，显示车牌、入场时间、停放时长和当前费用" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
 <figcaption style="margin-top: 12px; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; color: var(--muted)">图 2 — 在 3D 平面图上为车辆办理出场</figcaption>
 </figure>
 <section id="result" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">03 — 成果</p>
 <h2 style="margin: 0; font-family: 'Archivo', 'Noto Sans SC', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">压力之下的测试</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">50 辆车同时入场、只有 10 个车位：10 辆被接受，40 辆被拒绝，没有重复分配。100 个用户并发时，26,600 次请求零错误，查询的 95 分位耗时 11 ms，入场登记 37 ms。Prophet 与一个小型神经网络预测未来 24 小时的占用率，同一套前端还通过 Capacitor 发布为 Android 应用。</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">50 辆车同时入场、只有 10 个车位：10 辆被接受，40 辆被拒绝，没有重复分配。11 月的负载测试在同一台电脑上运行，模拟 100 个用户并发：26,600 次请求零错误，查询的 95 分位耗时 11 ms，入场登记 37 ms。Prophet 与一个小型神经网络预测未来 24 小时的占用率，同一套前端还通过 Capacitor 发布为 Android 应用。</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">141</span>
+<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">182</span>
 <span style="font-size: 15px; color: var(--muted)">项自动化测试</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95.3%</span>
+<span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95.6%</span>
 <span style="font-size: 15px; color: var(--muted)">服务层行覆盖率</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'Abril Fatface', 'Noto Serif SC', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">37 ms</span>
@@ -114,7 +113,7 @@
 </div>
 <div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-family: 'DM Mono', 'Noto Sans SC', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">编者附注</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">收费遵循哥伦比亚 2026 年第 026 号法令的上限，个人数据处理遵循 2012 年第 1581 号法律。</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">每次停车的收费不会超过哥伦比亚 2026 年第 026 号法令规定的每分钟上限。新的顾客账户通过 Google 创建。</p>
 </div>
 </aside>
 </div>

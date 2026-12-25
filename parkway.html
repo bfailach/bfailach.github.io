@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parkway — Issue No. 003</title>
-<meta name="claude:search" content="A magazine-style feature on Parkway. The cover flips open like a real magazine to reveal the story: the problem, the approach, the results and a specs sidebar.">
 <meta name="description" content="A magazine-style feature on Parkway. The cover flips open like a real magazine to reveal the story: the problem, the approach, the results and a specs sidebar.">
 <link rel="alternate" hreflang="en" href="https://bfailach.github.io/parkway.html"><link rel="alternate" hreflang="es" href="https://bfailach.github.io/es/parkway.html"><link rel="alternate" hreflang="zh-Hans" href="https://bfailach.github.io/zh/parkway.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap">
@@ -77,28 +76,28 @@
 <p style="margin: 0; font-size: 20px; line-height: 1.6">In most parking lots the driver arrives without knowing whether there's a space. Staff track entries and exits on paper or from memory, which means queues at the gate, spaces assigned twice and an availability count nobody trusts. Parkway centralizes that control, and the database itself won't let a space be taken twice.</p>
 </section>
 <blockquote style="margin: 0; padding: 32px 0; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); position: relative">
-<p style="margin: 0; font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“Fifty simultaneous check-ins, ten spaces, zero duplicates.”</p>
-<footer style="margin-top: 14px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— Concurrency test, from the Parkway README</footer>
+<p style="margin: 0; font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; color: #D42A1A">“The driver knows if there's space before arriving.”</p>
+<footer style="margin-top: 14px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">— From the Parkway README</footer>
 </blockquote>
 <section id="approach" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">02 — The approach</p>
 <h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">The database tells every screen</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">React and Three.js draw each location in 3D on top of a Node.js and Express API in TypeScript, backed by PostgreSQL. When a space changes, a database trigger fires pg_notify on commit, the backend relays it over WebSocket, and every open screen refreshes about 150 ms later. For scale it runs as a cluster: an Nginx gateway, stateless replicas, Redis locks, RabbitMQ with an outbox and a PostgreSQL replica.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">React and Three.js draw each location in 3D on top of a Node.js and Express API in TypeScript, backed by PostgreSQL. When a space changes, a database trigger fires pg_notify on commit, the backend relays it over WebSocket, and every open screen refreshes about 150 ms later. It runs on one server, or as a cluster with an Nginx gateway, stateless replicas, Redis locks, RabbitMQ with an outbox and a PostgreSQL replica.</p>
 </section>
 <figure style="margin: 0; border: 2px solid var(--ink); background: var(--card); padding: 12px">
-<img src="assets/parkway_plan.jpg" alt="Parkway's 3D plan of a lot with an occupied space selected, showing the plate, entry time and fee so far" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
+<img src="assets/parkway_plan.jpg" alt="Parkway's 3D view of a car in its space, with the plate, entry time, time parked and fee so far" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top">
 <figcaption style="margin-top: 12px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted)">Fig. 2 — Checking a car out from the 3D plan</figcaption>
 </figure>
 <section id="result" style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-text)">03 — The result</p>
 <h2 style="margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: clamp(32px, 4vw, 48px); line-height: 1; text-transform: uppercase">Tested under pressure</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.6">Fifty simultaneous check-ins on ten spaces: ten accepted, forty rejected, no duplicates. With 100 users, the 95th percentile was 11 ms for queries and 37 ms for check-ins across 26,600 requests with no errors. Prophet and a small neural network forecast occupancy for the next 24 hours, and the same frontend ships as an Android app through Capacitor.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">Fifty simultaneous check-ins on ten spaces: ten accepted, forty rejected, no duplicates. In a load test with 100 users, run in November with everything on one computer, the 95th percentile was 11 ms for queries and 37 ms for check-ins across 26,600 requests with no errors. Prophet and a small neural network forecast occupancy for the next 24 hours, and the same frontend ships as an Android app through Capacitor.</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px"><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">141</span>
+<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">182</span>
 <span style="font-size: 15px; color: var(--muted)">automated tests</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95.3%</span>
+<span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">95.6%</span>
 <span style="font-size: 15px; color: var(--muted)">service line coverage</span>
 </div><div style="border-top: 4px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1; color: #D42A1A">37 ms</span>
@@ -114,7 +113,7 @@
 </div>
 <div style="border: 2px dashed var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">Editor's aside</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">Fees follow the caps in Colombia's Decree 026 of 2026, and personal data follows Law 1581 of 2012.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">The charge for a visit never goes over the per-minute cap in Colombia's Decree 026 of 2026. New customer accounts are created with Google.</p>
 </div>
 </aside>
 </div>

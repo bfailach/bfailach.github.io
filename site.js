@@ -2,9 +2,9 @@
 const root = document.documentElement;
 const lang = (root.lang || 'en').slice(0, 2);
 const ALL = {
-  en: { night: 'Night edition', morning: 'Morning edition', afternoon: 'Afternoon edition', toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues'), pause: 'Pause animations', play: 'Play animations' },
-  es: { night: 'Edición nocturna', morning: 'Edición matutina', afternoon: 'Edición vespertina', toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números'), pause: 'Pausar animaciones', play: 'Reanudar animaciones' },
-  zh: { night: '夜间版', morning: '早间版', afternoon: '午后版', toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期', pause: '暂停动画', play: '播放动画' },
+  en: { toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues'), pause: 'Pause animations', play: 'Play animations' },
+  es: { toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números'), pause: 'Pausar animaciones', play: 'Reanudar animaciones' },
+  zh: { toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期', pause: '暂停动画', play: '播放动画' },
 };
 const L = ALL[lang] || ALL.en;
 const pad = (n) => String(n).padStart(2, '0');
@@ -41,13 +41,13 @@ document.querySelectorAll('[data-act=motion]').forEach((b) => b.addEventListener
   paintStill();
 }));
 const tick = () => {
-  if (still && document.querySelector('[data-clock=time]').textContent.indexOf('-') < 0) return;
+  const clock = document.querySelector('[data-clock=time]');
+  if (still && clock && !clock.textContent.includes('-')) return;
   const d = new Date();
   const h = d.getHours();
   const vals = {
     date: d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()),
     time: pad(h) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()),
-    edition: h < 6 || h >= 19 ? L.night : h < 12 ? L.morning : L.afternoon,
   };
   document.querySelectorAll('[data-clock]').forEach((s) => { s.textContent = vals[s.dataset.clock]; });
 };

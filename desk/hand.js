@@ -187,6 +187,7 @@ export async function create({ still, night, cover, onRest }) {
     ray.setFromCamera(new THREE.Vector2((e.clientX / w) * 2 - 1, 1 - (e.clientY / h) * 2), cam);
     return ray.intersectObjects(meshes, false)[0];
   }
+  const beside = (e) => e.clientX > w / 2 && Math.abs(e.clientY - h / 2) < (mag.pagePx * ASPECT) / 2;
   const pageMeshes = () => mag.sheets.flatMap((s) => [s.front, s.back]);
   addEventListener('pointermove', (e) => {
     ptr.x = (e.clientX / w) * 2 - 1;
@@ -216,9 +217,10 @@ export async function create({ still, night, cover, onRest }) {
     if (!held) return;
     if (!down) {
       const p = step === 0 && hit(e, [mag.cover]);
+      const opens = p ? held.art.opens(p.uv.x, p.uv.y) : beside(e);
       const on = p ? held.art.move(p.uv.x, p.uv.y) : (held.art.leave(), false);
       if (on && held.art.said) say(held.art.said);
-      hold.classList.toggle('hit', !!on || step > 0);
+      hold.classList.toggle('hit', !!on || opens || step > 0);
       return;
     }
     if (down.rub) {
@@ -254,6 +256,7 @@ export async function create({ still, night, cover, onRest }) {
     const q = down;
     down = null;
     hold.classList.remove('dragging');
+    const forward = () => (step < steps() - 1 ? turn(step + 1) : putBack());
     if (q.rub && (q.moved || held.art.said)) {
       if (e.pointerType !== 'mouse') held.art.leave();
       return;
@@ -273,11 +276,18 @@ export async function create({ still, night, cover, onRest }) {
       return;
     }
     if (!q.p) {
-      if (e.type === 'pointerup') putBack();
+      // beside the magazine: the right side goes on, anywhere else puts it back
+      if (beside(e)) forward();
+      else putBack();
       return;
     }
     if (step === 0) {
-      if (q.p.object === mag.cover) say(held.art.click(q.p.uv.x, q.p.uv.y));
+      if (q.p.object !== mag.cover) return;
+      const { x, y } = q.p.uv;
+      if (held.art.opens(x, y)) {
+        held.art.leave();
+        forward();
+      } else say(held.art.click(x, y));
     } else turn(step + (single() ? (e.clientX > w / 2 ? 1 : -1) : q.sheet && q.sheet.goal ? -1 : e.clientX > w / 2 ? 1 : -1));
   };
   hold.addEventListener('pointerup', up);

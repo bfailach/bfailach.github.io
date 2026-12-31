@@ -330,6 +330,9 @@ export class ParkwayCover {
   }
 
   hint = t('Tap a green space to park a car, or a parked car to send it off.');
+  opens(u, v) {
+    return u > 0.94 || (u > 0.5 && !this.move(u, v));
+  }
   release() {
     this.playing = false;
     this.hover = this.sel = -1;

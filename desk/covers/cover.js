@@ -113,6 +113,10 @@ export class Cover {
     }
     return (k === 'Enter' || k === ' ') && this.sel >= 0 ? this.press(this.sel) : null;
   }
+  // the right side opens the issue, except where there is something to press
+  opens(u, v) {
+    return u > 0.94 || (u > 0.5 && this.at(u, v) < 0);
+  }
   release() {
     this.playing = false;
     this.sel = this.hot = -1;

@@ -103,6 +103,9 @@ export class CyberdeckCover {
   }
 
   hint = t('Tap a code in the lit row to break in. Arrow keys and Enter work too.');
+  opens(u, v) {
+    return u > 0.94 || (u > 0.5 && !this.move(u, v));
+  }
   release() {
     this.playing = false;
     this.hover = null;

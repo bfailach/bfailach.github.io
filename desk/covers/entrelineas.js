@@ -118,6 +118,9 @@ export class EntreLineasCover extends Cover {
     g.lineTo(304, 1040);
     g.stroke();
   }
+  opens(u) {
+    return u > 0.5; // the lines reach across the page: the margin side writes, the other side opens
+  }
   spots() {
     return NOTES.map((n, i) => ({
       x: 40,

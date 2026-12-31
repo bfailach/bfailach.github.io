@@ -72,7 +72,7 @@ export const inWords = (n) => {
 const cop = (n) => '$ ' + Math.round(n).toLocaleString('es-CO');
 export class BattiolabCover extends Cover {
   constructor() {
-    super({ no: '001', month: 'AUG 2025', name: 'BATTIOLAB', bg: '#DCE6EE', mast: '#2E5BBA', meta: '#3C4A57' });
+    super({ no: '001', month: 'AUG 2025', name: 'Battiolab', kind: 'STORE ERP', bg: '#DCE6EE', mast: '#2E5BBA', meta: '#3C4A57' });
     this.doc = 1023;
     this.begin();
   }

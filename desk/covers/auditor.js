@@ -69,7 +69,7 @@ const CHECKS = [
 ];
 export class AuditorCover extends Cover {
   constructor() {
-    super({ no: '008', month: 'DEC 2026', name: 'THE AUDITOR', bg: '#4A2DC9', mast: '#FFE14D', meta: '#E4DDFF' });
+    super({ no: '008', month: 'DEC 2026', name: 'The auditor', kind: 'WEBSITE CHECKER', bg: '#4A2DC9', mast: '#FFE14D', meta: '#E4DDFF' });
     this.bad = new Set();
     this.dark = null;
     one('.site')

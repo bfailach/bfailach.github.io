@@ -2,6 +2,15 @@
 export const lang = (document.documentElement.lang || 'en').slice(0, 2);
 
 const ES = {
+  // what each project is
+  'WEBSITE CHECKER': 'REVISOR WEB',
+  'BOOK MARKET': 'MERCADO DE LIBROS',
+  'SECURITY GATE': 'CONTROL DE SEGURIDAD',
+  'HACKING PUZZLE': 'PUZZLE DE HACKEO',
+  'MUSIC MAKER': 'CREADOR DE MÚSICA',
+  PARKING: 'PARQUEADEROS',
+  GROUNDWATER: 'AGUA SUBTERRÁNEA',
+  'STORE ERP': 'ERP DE TIENDA',
   'NO. {n}': 'N.º {n}',
   'DEC 2026': 'DIC 2026',
   'OCT 2026': 'OCT 2026',
@@ -149,6 +158,15 @@ const ES = {
 };
 
 const ZH = {
+  // what each project is
+  'WEBSITE CHECKER': '网站检查',
+  'BOOK MARKET': '图书市场',
+  'SECURITY GATE': '安全门禁',
+  'HACKING PUZZLE': '入侵解谜',
+  'MUSIC MAKER': '音乐工具',
+  PARKING: '停车管理',
+  GROUNDWATER: '地下水',
+  'STORE ERP': '门店 ERP',
   'NO. {n}': '第 {n} 期',
   'DEC 2026': '2026.12',
   'NOV 2026': '2026.11',

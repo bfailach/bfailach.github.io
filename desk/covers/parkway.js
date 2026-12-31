@@ -2,6 +2,7 @@
 // Click a bay: a parked car leaves, or a new one arrives and parks.
 import * as THREE from '../vendor/three.module.min.js';
 import { t } from '../i18n.js';
+import { masthead, label } from './cover.js';
 
 const W = 900,
   H = 1200,
@@ -99,20 +100,12 @@ export class ParkwayCover {
       g.fillText(t('NO. {n}', { n: '003' }), 54, 52);
       g.textAlign = 'right';
       g.fillText(t('SEP 2026'), W - 54, 52);
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      g.font = '330px "Abril Fatface", serif';
-      g.font = `${Math.floor((330 * 806) / g.measureText('Bryan').width)}px "Abril Fatface", serif`;
-      g.fillText('Bryan', 44, 296);
+      masthead(g, 'Parkway', INK);
     });
     this.front = sheet((g, free, playing) => {
       g.textBaseline = 'middle';
       g.textAlign = 'left';
-      g.fillStyle = INK;
-      g.fillRect(54, 1050, 398, 100);
-      g.fillStyle = '#fff';
-      g.font = 'condensed 900 88px "Archivo", "Noto Sans SC", sans-serif';
-      g.fillText('PARKWAY', 76, 1105, 354);
+      label(g, t('PARKING'), INK, '#fff', 440);
       g.fillStyle = '#fff';
       g.fillRect(606, 880, 240, 270);
       g.strokeStyle = INK;

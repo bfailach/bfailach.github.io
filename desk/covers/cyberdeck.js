@@ -1,6 +1,7 @@
 // The Cyberdeck cover: a playable breach puzzle drawn on a 2D canvas.
 // Rules: pick from the top row, then alternate column / row. Upload both daemons before the buffer fills.
 import { t } from '../i18n.js';
+import { masthead, label } from './cover.js';
 
 const W = 900,
   H = 1200,
@@ -215,12 +216,7 @@ export class CyberdeckCover {
     g.fillText(t('NO. {n}', { n: '005' }), 54, 52);
     g.textAlign = 'right';
     g.fillText(t('NOV 2026'), W - 54, 52);
-    g.textAlign = 'left';
-    g.textBaseline = 'alphabetic';
-    g.font = '330px "Abril Fatface", serif';
-    g.font = `${Math.floor((330 * 806) / g.measureText('Bryan').width)}px "Abril Fatface", serif`;
-    g.fillStyle = YEL;
-    g.fillText('Bryan', 44, 296);
+    masthead(g, 'Cyberdeck', YEL);
 
     // buffer and clock
     g.textBaseline = 'middle';
@@ -289,12 +285,7 @@ export class CyberdeckCover {
       g.fillText(ok ? t('UPLOADED') : `DAEMON_0${i + 1}`, W - GX, y);
     });
     // title block
-    g.fillStyle = YEL;
-    g.fillRect(54, 1050, 476, 100);
-    g.fillStyle = INK;
-    g.textAlign = 'left';
-    g.font = 'condensed 900 88px "Archivo", "Noto Sans SC", sans-serif';
-    g.fillText('CYBERDECK', 76, 1105, 432);
+    label(g, t('HACKING PUZZLE'), YEL, INK, 500);
     g.fillStyle = '#c9c6bc';
     g.font = mono(22);
     g.textAlign = 'right';

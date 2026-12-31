@@ -92,7 +92,11 @@ export async function printPages(d, look, art, scale, done) {
     p.g.fillStyle = col;
     p.g.font = MONO(24, 500);
     p.g.textAlign = n % 2 ? 'right' : 'left';
-    p.g.fillText(n % 2 ? `${d.name.toUpperCase()}   ${n}` : `${n}   BRYAN ${t('NO. {n}', { n: d.no })}`, n % 2 ? PW - M : M, PH - 60);
+    p.g.fillText(
+      n % 2 ? `${d.name.toUpperCase()}   ${n}` : `${n}   ${d.name.toUpperCase()}   ${t('NO. {n}', { n: d.no })}`,
+      n % 2 ? PW - M : M,
+      PH - 60,
+    );
     p.g.textAlign = 'left';
   };
 
@@ -214,8 +218,9 @@ export async function printPages(d, look, art, scale, done) {
   {
     const { g, wrap } = p6;
     g.fillStyle = look.big;
-    g.font = ABRIL(300);
-    g.fillText('Bryan', M - 6, 360);
+    g.font = ABRIL(200);
+    g.font = ABRIL(Math.min(300, (200 * (PW - 2 * M)) / g.measureText(d.name).width));
+    g.fillText(d.name, M - 6, 330);
     g.fillStyle = look.text;
     g.font = SANS(48, 600);
     wrap(d.line, M, 500, PW - 2 * M, 62);

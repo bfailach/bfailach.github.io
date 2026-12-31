@@ -7,7 +7,7 @@ const GW = 225,
   TOP = 326; // simulation grid; one cell is 4 cover units
 export class GuajiraguaCover extends Cover {
   constructor() {
-    super({ no: '002', month: 'MAY 2026', name: 'GUAJIRAGUA', bg: '#1F6E45', mast: '#fff', meta: '#D7EBDD' });
+    super({ no: '002', month: 'MAY 2026', name: 'Guajiragua', kind: 'GROUNDWATER', bg: '#1F6E45', mast: '#fff', meta: '#D7EBDD' });
     this.a = new Float32Array(GW * GH);
     this.b = new Float32Array(GW * GH);
     this.wait = 0;

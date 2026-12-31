@@ -21,7 +21,7 @@ const SCALE = [
 const HUES = ['#F2C230', '#F3A6B8', '#E86A2A', '#6FF0F0', '#ffffff'];
 export class ChimedesCover extends Cover {
   constructor() {
-    super({ no: '004', month: 'OCT 2026', name: 'CHIMEDES', bg: '#2E5BBA', mast: '#fff', meta: '#DCE6EE' });
+    super({ no: '004', month: 'OCT 2026', name: 'Chimedes', kind: 'MUSIC MAKER', bg: '#2E5BBA', mast: '#fff', meta: '#DCE6EE' });
     this.nodes = SCALE.map(([n, f], i) => {
       const a = -Math.PI / 2 + (i / SCALE.length) * Math.PI * 2;
       return { n, f, x: 450 + Math.cos(a) * 280, y: 716 + Math.sin(a) * 280, glow: 0, c: HUES[i % 5] };

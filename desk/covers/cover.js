@@ -14,6 +14,32 @@ export const mono = (s, w = 500) => `${w} ${s}px "DM Mono", "Noto Sans SC", mono
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   pick = (a) => a[Math.floor(Math.random() * a.length)];
 
+// The project's name across the top, as large as the page allows.
+export function masthead(g, name, color) {
+  g.textAlign = 'left';
+  g.textBaseline = 'alphabetic';
+  g.font = '200px "Abril Fatface", serif';
+  const size = Math.min(236, (200 * 800) / g.measureText(name).width);
+  g.font = `${size}px "Abril Fatface", serif`;
+  g.fillStyle = color;
+  g.fillText(name, 54 - size * 0.03, 208 + size * 0.34);
+  g.textBaseline = 'middle';
+}
+
+// The box at the bottom says what the project is.
+export function label(g, text, box, ink, room = 724) {
+  g.font = cond(88);
+  const size = Math.min(88, (88 * room) / g.measureText(text).width);
+  g.font = cond(size);
+  const w = g.measureText(text).width;
+  g.fillStyle = box;
+  g.fillRect(54, 1050, w + 44, 100);
+  g.fillStyle = ink;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillText(text, 76, 1100 + size * 0.055);
+}
+
 export class Cover {
   constructor(o) {
     Object.assign(this, { playing: false, night: false, t: 0, sel: -1, hot: -1 }, o);
@@ -23,8 +49,6 @@ export class Cover {
     c.height = H * k;
     this.g = c.getContext('2d');
     this.g.scale(k, k);
-    this.g.font = '330px "Abril Fatface", serif';
-    this.mastSize = Math.floor((330 * 806) / this.g.measureText('Bryan').width);
   }
   head(g = this.g) {
     g.fillStyle = this.bg;
@@ -37,25 +61,13 @@ export class Cover {
     g.fillText(t('NO. {n}', { n: this.no }), 54, 52);
     g.textAlign = 'right';
     g.fillText(t(this.month), W - 54, 52);
-    g.textAlign = 'left';
-    g.textBaseline = 'alphabetic';
-    g.font = `${this.mastSize}px "Abril Fatface", serif`;
-    g.fillStyle = this.mast;
-    g.fillText('Bryan', 44, 296);
-    g.textBaseline = 'middle';
+    masthead(g, this.name, this.mast);
   }
   foot(box, ink, a, b, col = this.meta) {
     const g = this.g;
     g.font = mono(23);
     const note = Math.max(g.measureText(a).width, g.measureText(b).width);
-    g.font = cond(88);
-    const w = Math.min(724 - note, g.measureText(this.name).width);
-    g.fillStyle = box;
-    g.fillRect(54, 1050, w + 44, 100);
-    g.fillStyle = ink;
-    g.textAlign = 'left';
-    g.textBaseline = 'middle';
-    g.fillText(this.name, 76, 1105, w);
+    label(g, t(this.kind), box, ink, 724 - note);
     g.fillStyle = col;
     g.font = mono(23);
     g.textAlign = 'right';

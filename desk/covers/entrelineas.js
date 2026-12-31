@@ -94,7 +94,7 @@ const TEXT = BOOK[lang] || BOOK.en,
   NOTES = MARGIN[lang] || MARGIN.en;
 export class EntreLineasCover extends Cover {
   constructor() {
-    super({ no: '007', month: 'DEC 2026', name: 'ENTRE LÍNEAS', bg: '#F4EEDD', mast: '#1F3FA8', meta: '#4A4433' });
+    super({ no: '007', month: 'DEC 2026', name: 'Entre líneas', kind: 'BOOK MARKET', bg: '#F4EEDD', mast: '#1F3FA8', meta: '#4A4433' });
     this.begin();
   }
   hint = t('Tap a line of the book and a margin note writes itself.');

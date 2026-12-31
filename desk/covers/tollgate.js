@@ -97,7 +97,7 @@ function inkStamp() {
 }
 export class TollgateCover extends Cover {
   constructor() {
-    super({ no: '006', month: 'DEC 2026', name: 'TOLLGATE', bg: YEL, mast: RED, meta: INK });
+    super({ no: '006', month: 'DEC 2026', name: 'Tollgate', kind: 'SECURITY GATE', bg: YEL, mast: RED, meta: INK });
     this.begin();
   }
   hint = t('Something in this commit is dangerous. Rub the code to find it.');

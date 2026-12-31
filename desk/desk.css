@@ -89,16 +89,18 @@ html{scrollbar-gutter:stable}
 #hold.hit{cursor:pointer}#hold.dragging{cursor:grabbing}
 #say{position:absolute;top:0;left:0;right:0;margin:0;padding:12px 16px;text-align:center;font-weight:600;font-size:16px;line-height:1.4;pointer-events:none}
 .bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 10px;cursor:auto}
-.bar .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 15px 'Archivo','Noto Sans SC',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bar .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.bar .btn::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 8px);left:50%;padding:6px 9px;background:var(--ink);color:var(--paper);font:600 14px/1.2 'Archivo','Noto Sans SC',system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,4px);transition:opacity .15s,transform .15s}
+.bar .btn:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media (hover:hover){.bar .btn:hover::after{opacity:1;transform:translate(-50%,0)}}
 .bar .btn:hover{background:var(--ink);color:var(--paper)}
-.bar .btn[disabled]{opacity:.35;pointer-events:none}
+.bar .btn[disabled]{color:color-mix(in srgb,var(--ink) 35%,var(--card));border-color:currentColor;pointer-events:none}
 @media (max-width:1100px){.desk{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}}
 @media (max-width:620px){
 .desk{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}
 .desk h3{margin-top:20px}.desk p{font-size:15px}
 }
 @media (max-width:680px){
-.bar .btn{padding:0 12px;font-size:14px}#say{font-size:14px}
-.bar .btn[disabled],.bar.in #live,.bar:not(.end) #read{display:none}
+#say{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){#scrim,.mag,.numbers b{transition:none}.mag canvas{animation:none}}

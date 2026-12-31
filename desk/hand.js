@@ -19,6 +19,14 @@ const LOOK = {
   guajiragua: { bg: '#1F6E45', big: '#ffffff', text: '#ffffff', edge: '#144a2e' },
   battiolab: { bg: '#DCE6EE', big: '#2E5BBA', text: '#161616', edge: '#9fb0be' },
 };
+// what the first link of an issue does, and its icon
+const GO = {
+  Live: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  Play: '<path d="M7 4.5v15l12-7.5z"/>',
+  Download: '<path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/>',
+  Site: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/>',
+  Code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+};
 const VERB = { Live: 'Open the app', Play: 'Play it', Download: 'Download', Site: 'Visit the site', Code: 'See the code' };
 
 // a soft shadow is a blurred picture of a rectangle, stretched to fit
@@ -136,7 +144,8 @@ export async function create({ still, night, cover, onRest }) {
     $('.site').inert = true;
     hold.setAttribute('aria-label', t('{name}, issue {no}', ISSUES[item.id]));
     const [label, url] = ISSUES[item.id].links[0];
-    $('#live').textContent = t(VERB[label]);
+    $('#live').setAttribute('aria-label', t(VERB[label]));
+    $('#live svg').innerHTML = GO[label];
     $('#live').href = url;
     $('#read').href = item.slot.href;
     turn(0);
@@ -170,11 +179,9 @@ export async function create({ still, night, cover, onRest }) {
   function turn(to) {
     step = THREE.MathUtils.clamp(to, 0, steps() - 1);
     mag.go(leaves());
-    $('.bar').classList.toggle('in', step > 0);
-    $('.bar').classList.toggle('end', step === steps() - 1);
     $('#prev').disabled = step === 0;
     $('#next').disabled = step === steps() - 1;
-    $('#next').textContent = t(step ? 'Next page' : 'Open the issue');
+    $('#next').setAttribute('aria-label', t(step ? 'Next page' : 'Open the issue'));
     if (!step) say(held.art.hint);
     else say(single() ? t('Page {n} of 5', { n: step + 1 }) : t('Pages {a} and {b} of 5', { a: step * 2, b: step * 2 + 1 }));
   }

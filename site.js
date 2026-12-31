@@ -2,9 +2,9 @@
 const root = document.documentElement;
 const lang = (root.lang || 'en').slice(0, 2);
 const ALL = {
-  en: { toDay: 'Day edition', toNight: 'Night edition', close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues'), pause: 'Pause animations', play: 'Play animations' },
-  es: { toDay: 'Edición diurna', toNight: 'Edición nocturna', close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números'), pause: 'Pausar animaciones', play: 'Reanudar animaciones' },
-  zh: { toDay: '日间版', toNight: '夜间版', close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期', pause: '暂停动画', play: '播放动画' },
+  en: { close: 'Close the issue', open: 'Open the issue', showing: (n) => 'Showing ' + n + (n === 1 ? ' issue' : ' issues'), pause: 'Pause animations', play: 'Play animations' },
+  es: { close: 'Cerrar el número', open: 'Abrir el número', showing: (n) => 'Mostrando ' + n + (n === 1 ? ' número' : ' números'), pause: 'Pausar animaciones', play: 'Reanudar animaciones' },
+  zh: { close: '合上本期', open: '翻开本期', showing: (n) => '共 ' + n + ' 期', pause: '暂停动画', play: '播放动画' },
 };
 const L = ALL[lang] || ALL.en;
 const pad = (n) => String(n).padStart(2, '0');
@@ -17,16 +17,26 @@ if (night === null || night === undefined) {
 }
 const paint = () => {
   root.classList.toggle('night', night);
-  document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-pressed', String(night)));
-  document.querySelectorAll('[data-theme-label]').forEach((s) => { s.textContent = night ? L.toDay : L.toNight; });
-  document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-label', night ? L.toDay : L.toNight));
+  document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-checked', String(night)));
 };
 paint();
 document.querySelectorAll('[data-act=night]').forEach((b) => b.addEventListener('click', () => {
   night = !night;
   try { localStorage.setItem('night', JSON.stringify(night)); } catch (e) {}
-  paint();
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return paint();
+  // the new colours open in a circle from the switch
+  const r = b.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add('theming');
+  const change = document.startViewTransition(paint);
+  change.ready.then(() => root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+    { duration: 700, easing: 'cubic-bezier(.45,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+  )).catch(() => {});
+  change.finished.finally(() => root.classList.remove('theming'));
 }));
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('moves'))); // no sliding while the page loads
 
 let still = false;
 try { still = localStorage.getItem('still') === '1'; } catch (e) {}

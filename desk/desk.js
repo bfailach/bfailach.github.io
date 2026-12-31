@@ -155,6 +155,10 @@ for (const item of items) {
   seen.observe(slot);
 }
 
+// the editor's numbers move only while they are on screen
+const numbers = document.querySelector('.numbers');
+new IntersectionObserver(([e]) => numbers.classList.toggle('run', e.isIntersecting)).observe(numbers);
+
 // Wait for the page to finish and go quiet, then start the covers and fetch the 3D code.
 const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
 const settled = () =>

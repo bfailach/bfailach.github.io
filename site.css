@@ -95,7 +95,7 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .ico-play{display:none}
 .still .ico-play{display:block}
 .still .ico-pause{display:none}
-.still *,.still *::before{animation-play-state:paused!important}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
 .cover{transition:transform .25s ease, box-shadow .25s ease}
 .cover:has(.cover-hit) > *:not(.cover-hit){pointer-events:none}
 .cover:has(.cover-hit) a,.cover:has(.cover-hit) button{pointer-events:auto}

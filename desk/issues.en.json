@@ -1,0 +1,638 @@
+{
+ "auditor": {
+  "name": "The auditor",
+  "no": "008",
+  "line": "A website checker that explains every problem and its fix",
+  "built": "Next.js + Playwright",
+  "img": "assets/auditor.jpg",
+  "img2": "assets/auditor_log.jpg",
+  "standfirst": "A website checker for people who aren't specialists: paste an address, and a real browser checks accessibility, performance, security and SEO, then explains every problem with the code that fixes it.",
+  "steps": [
+   [
+    "A report anyone can act on",
+    "Most site checkers speak to specialists. The auditor opens the home page and up to 10 linked pages in a headless browser, and about a minute later gives one report: an overall grade, a score for each area and every problem, worst first. Each problem says what's wrong, why it matters, who it affects and where it was seen, with a before/after fix from a hand-written library of more than 60 entries. Every report has its own share link, and a re-audit shows what got fixed and how each score moved."
+   ],
+   [
+    "Four checks in a real browser",
+    "Accessibility runs axe-core against WCAG 2.2 AA on every page, and performance runs Lighthouse on the home page as a mid-range phone. Security stays passive: HTTPS, headers, cookie flags, mixed content, exposed /.git and /.env files, and library versions matched to known CVEs. SEO covers titles, descriptions, canonical links, robots.txt, sitemaps and broken links. The Next.js app on Cloud Run starts one Cloud Run job per audit, and the worker streams its progress to Postgres on Neon."
+   ],
+   [
+    "Built to stay out of private networks",
+    "The auditor fetches addresses strangers type, from inside a cloud account. A guard proxy handles every connection, from browser tabs to redirects and WebSockets: it refuses private, loopback and cloud-metadata addresses, allows only ports 80 and 443, and connects to the exact IP it checked, so DNS rebinding can't swap the answer. Visitors get 3 audits an hour, known only by a salted hash. A fixture site with planted problems runs in CI on every pull request: 30 of 30 caught, and 6 of 6 internal addresses refused."
+   ]
+  ],
+  "quote": [
+   "Resolve, then check, then connect.",
+   "From The auditor's README, on how its guard proxy keeps audits away from private networks"
+  ],
+  "cap1": "Fig. 1 — A report: the grade, four scores and every problem, worst first",
+  "cap2": "Fig. 2 — The live log: each check reports in as the audit runs",
+  "stats": [
+   [
+    "30/30",
+    "planted problems caught"
+   ],
+   [
+    "60+",
+    "hand-written fixes"
+   ],
+   [
+    "6/6",
+    "internal addresses refused"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Dec 2026"
+   ],
+   [
+    "Web",
+    "Next.js 16, TypeScript"
+   ],
+   [
+    "Audit",
+    "Playwright, axe-core, Lighthouse"
+   ],
+   [
+    "Data",
+    "Postgres on Neon"
+   ],
+   [
+    "Hosting",
+    "Cloud Run service and job"
+   ],
+   [
+    "Tests",
+    "Vitest, benchmark in CI"
+   ]
+  ],
+  "links": [
+   [
+    "Live",
+    "https://auditor-web-520930338841.us-central1.run.app"
+   ]
+  ],
+  "meta": [
+   "No. 008 · Security",
+   "Dec 2026"
+  ]
+ },
+ "entrelineas": {
+  "name": "Entre líneas",
+  "no": "007",
+  "line": "A book marketplace where margin notes travel with the book",
+  "built": "Next.js + PostgreSQL",
+  "img": "assets/entrelineas.jpg",
+  "img2": "assets/entrelineas_book.jpg",
+  "standfirst": "A bilingual book marketplace for Colombia where bookshops, publishers and readers sell new and used books, and a used copy keeps the notes its earlier readers left in the margins.",
+  "steps": [
+   [
+    "Used books lose their best part",
+    "Online bookshops treat a used copy as a condition grade. But a used book often carries something a new one can't: the notes earlier readers wrote in its margins. Entre líneas lets a buyer pick the copy whose notes they want, and the notes pass to the new owner with the book. Bookshops, publishers and readers sell side by side, in English and Spanish, with prices in Colombian pesos."
+   ],
+   [
+    "Paid only when the webhook says so",
+    "A work is the abstract book, an edition is one ISBN, a listing is a seller's offer and a copy is one physical book that owns its margin notes. The cart splits every order into one package per seller, each with its own shipping cost and arrival date. Checkout re-prices the cart in one transaction with the listings locked, holds the stock for 30 minutes and hands off to Wompi or Mercado Pago. The order is marked paid only by a signed webhook whose amount matches to the centavo, and money moves through an append-only, double-entry ledger enforced by database triggers."
+   ],
+   [
+    "A whole store, tested end to end",
+    "Search forgives typos and missing accents. Readers sign in with passkeys or a password with 2-step codes, sellers list books by ISBN and ship them from their own panel, and admins get a promotions builder and a moderation queue. Addresses are encrypted with AES-256-GCM, sign-in is rate-limited in the database, and a reader assistant answers from the help pages, the catalog and the reader's own orders; its conversations are deleted 90 days after the last message. Playwright tests the key pages, with automatic axe checks for WCAG 2.2 AA."
+   ]
+  ],
+  "quote": [
+   "The return URL is never trusted.",
+   "From the Entre líneas README, on how an order is marked paid"
+  ],
+  "cap1": "Fig. 1 — The store's home page: books that already have a story",
+  "cap2": "Fig. 2 — A book page: pick a new or a used copy and see when it arrives",
+  "stats": [
+   [
+    "2",
+    "languages on every page"
+   ],
+   [
+    "21",
+    "public-domain classics in the demo"
+   ],
+   [
+    "30 min",
+    "stock held at checkout"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Dec 2026"
+   ],
+   [
+    "Web",
+    "Next.js 16, React 19, TypeScript"
+   ],
+   [
+    "Data",
+    "PostgreSQL 16, Drizzle, pgvector"
+   ],
+   [
+    "Auth",
+    "Better Auth: passkeys, TOTP 2-step"
+   ],
+   [
+    "Payments",
+    "Wompi, Mercado Pago"
+   ],
+   [
+    "Hosting",
+    "Vercel, Neon, Resend"
+   ]
+  ],
+  "links": [
+   [
+    "Live",
+    "https://entre-lineas-blond-sigma.vercel.app"
+   ]
+  ],
+  "meta": [
+   "No. 007 · Business tools",
+   "Dec 2026"
+  ]
+ },
+ "tollgate": {
+  "name": "Tollgate",
+  "no": "006",
+  "line": "A security gate for every commit",
+  "built": "Python + GitHub Actions",
+  "img": null,
+  "img2": null,
+  "standfirst": "A security gate for every commit. Tollgate blocks the merge until secrets, code, dependencies, infrastructure and container images all come back clean.",
+  "steps": [
+   [
+    "Code review doesn't catch everything",
+    "A leaked API key, a SQL query built with an f-string, a package with known CVEs, a container running as root, a cloud registry with mutable tags: each one can pass a code review and still ship. Tollgate checks every push and pull request for all of them before anything merges. The app it protects is a small FastAPI notes service. The pipeline is the project."
+   ],
+   [
+    "Eight checks, one gate",
+    "Every push runs unit tests, a gitleaks secret scan, Semgrep with custom rules, pip-audit, Checkov and zizmor on the infrastructure and workflows, then builds the image, scans it with Trivy and lists its contents with Syft. Branch protection requires a single check, Security gate, which passes only when every other check does. Actions are pinned to commit SHAs, tokens default to read-only, and GitHub reaches AWS through OIDC, so no cloud keys live in the repo."
+   ],
+   [
+    "Five planted mistakes, five catches",
+    "A script, break-it.sh, opens a branch with five deliberate mistakes: an f-string SQL query, a hard-coded API key, jinja2 2.10, a root container and an unscanned ECR registry with mutable tags. The gate goes red on every one. Images that do reach main are signed keylessly with cosign and published with an SBOM, and findings land in the repo's Code scanning tab."
+   ]
+  ],
+  "quote": [
+   "A commit SHA can't be moved.",
+   "From the Tollgate README, on why every action is pinned"
+  ],
+  "cap1": "Fig. 1 — One bad commit, struck out by the tools that caught it",
+  "cap2": "Fig. 2 — The pipeline, from push to signed image",
+  "stats": [
+   [
+    "8",
+    "security tools in the pipeline"
+   ],
+   [
+    "5/5",
+    "planted mistakes caught"
+   ],
+   [
+    "1",
+    "required check to merge"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Dec 2026"
+   ],
+   [
+    "App",
+    "Python, FastAPI, Docker"
+   ],
+   [
+    "CI",
+    "GitHub Actions, Dependabot"
+   ],
+   [
+    "Scanners",
+    "gitleaks, Semgrep, pip-audit, Checkov, zizmor, Trivy"
+   ],
+   [
+    "Supply chain",
+    "Syft SBOM, cosign, GHCR"
+   ],
+   [
+    "Cloud",
+    "Terraform, AWS ECR, IAM via OIDC"
+   ]
+  ],
+  "links": [
+   [
+    "Code",
+    "https://github.com/bfailach/Tollgate"
+   ]
+  ],
+  "meta": [
+   "No. 006 · Security",
+   "Dec 2026"
+  ]
+ },
+ "cyberdeck": {
+  "name": "Cyberdeck",
+  "no": "005",
+  "line": "Cyberpunk 2077's Breach Protocol, rebuilt",
+  "built": "JavaScript + Vite",
+  "img": "assets/cyberdeck.jpg",
+  "img2": "assets/cyberdeck_result.jpg",
+  "standfirst": "Cyberpunk 2077's Breach Protocol hacking minigame, rebuilt as a standalone app so it can be practised outside the game. Every puzzle is generated, proven solvable and scored against the best possible path.",
+  "steps": [
+   [
+    "A minigame you can only play mid-game",
+    "In Cyberpunk 2077, Breach Protocol only turns up inside the game, so there's no way to drill it on its own. Cyberdeck reproduces the patch 2.0 interface and rules as a standalone app that runs in any modern browser and as an Electron desktop app, with keyboard-first controls and full mouse support."
+   ],
+   [
+    "A generator with a proof attached",
+    "Every puzzle comes from a seeded generator that guarantees every daemon can be uploaded, checked by an exact solver that computes the optimal path. The engine is plain JavaScript with no DOM, so the rules run and are tested in Node, and Vite bundles the rest. The soundtrack and sound effects are synthesized live with the Web Audio API: no audio files ship with the game."
+   ],
+   [
+    "Twenty levels, scored against the optimum",
+    "Levels scale the matrix from 5×5 to 7×7, along with the code alphabet, buffer, timer and daemons. Each score is compared with the solver's path for up to three stars, and feeds a Netrunner progression with XP and a skill tree. Generating and verifying a puzzle takes about 1.7 ms at the median even on the hardest levels."
+   ]
+  ],
+  "quote": [
+   "Every puzzle is procedurally generated and verified solvable.",
+   "From the Cyberdeck README"
+  ],
+  "cap1": "Fig. 1 — The breach screen: code matrix, buffer and daemons",
+  "cap2": "Fig. 2 — The result terminal and score breakdown",
+  "stats": [
+   [
+    "20",
+    "levels of difficulty"
+   ],
+   [
+    "16/16",
+    "engine tests passing"
+   ],
+   [
+    "94.3%",
+    "engine line coverage"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Nov–Dec 2026"
+   ],
+   [
+    "Engine",
+    "Plain JavaScript, no DOM"
+   ],
+   [
+    "Build",
+    "Vite, Electron"
+   ],
+   [
+    "Audio",
+    "Web Audio API, synthesized live"
+   ],
+   [
+    "Tests",
+    "node --test, 94.3% line coverage"
+   ],
+   [
+    "Runs on",
+    "Any modern browser, desktop"
+   ]
+  ],
+  "links": [
+   [
+    "Play",
+    "https://bfailach.github.io/Cyberdeck/"
+   ]
+  ],
+  "meta": [
+   "No. 005 · Creative",
+   "Nov 2026"
+  ]
+ },
+ "chimedes": {
+  "name": "Chimedes",
+  "no": "004",
+  "line": "Make music by drawing graphs",
+  "built": "C++20 + JUCE",
+  "img": "assets/chimedes.jpg",
+  "img2": null,
+  "standfirst": "A desktop app for making generative music by drawing graphs. Notes are stars, edges are the paths between them, and the music comes from walking the graph, along a timeline or with algorithms like BFS, DFS, Dijkstra and Prim.",
+  "steps": [
+   [
+    "Music without a piano roll",
+    "Most music software asks you to place notes on a grid. Chimedes skips the grid: you place notes as stars on a canvas, connect them, and the app plays the graph in a loop. Pick a different algorithm and the same graph turns into a different piece, and everything can be randomized, from the shape of the graph to the instruments."
+   ],
+   [
+    "A schedule from every graph",
+    "The engine, written in plain C++20, turns each track into a schedule: the notes in one cycle, each with its starting beat. In timeline mode a node sounds at its horizontal position. In algorithm mode the graph becomes a tree rooted at the start node and is walked by BFS or DFS, with the length of each edge setting the wait between notes. JUCE 9 handles the audio and the interface."
+   ],
+   [
+    "Sixteen tracks, natural polyrhythms",
+    "Each track loops on its own cycle, so a 3-beat track against a 4-beat one repeats every 12 beats. There are 22 synthesized instruments plus your own samples, randomizing in one undoable step, projects saved as readable JSON, and export to 48 kHz WAV or MIDI. Version 0.1.2 ships as a ready-to-run Windows build. The app hasn't been built or tested on macOS yet."
+   ]
+  ],
+  "quote": [
+   "Change the algorithm and the same graph becomes a different piece.",
+   "From the Chimedes README"
+  ],
+  "cap1": "Fig. 1 — A graph of notes from start to end",
+  "cap2": "Fig. 2 — The cover's graph, caught mid-tune",
+  "stats": [
+   [
+    "22",
+    "synthesized instruments"
+   ],
+   [
+    "16",
+    "tracks playing at once"
+   ],
+   [
+    "4",
+    "tree algorithms"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Oct–Dec 2026"
+   ],
+   [
+    "Language",
+    "C++20"
+   ],
+   [
+    "Framework",
+    "JUCE 9"
+   ],
+   [
+    "Platform",
+    "Windows x64, v0.1.2"
+   ],
+   [
+    "Export",
+    "WAV 48 kHz / 24-bit, MIDI"
+   ],
+   [
+    "Licence",
+    "AGPL-3.0"
+   ]
+  ],
+  "links": [
+   [
+    "Download",
+    "https://github.com/bfailach/Chimedes/releases/latest"
+   ]
+  ],
+  "meta": [
+   "No. 004 · Creative",
+   "Oct 2026"
+  ]
+ },
+ "parkway": {
+  "name": "Parkway",
+  "no": "003",
+  "line": "Parking management with live 3D lots",
+  "built": "React + Three.js",
+  "img": "assets/parkway.jpg",
+  "img2": "assets/parkway_plan.jpg",
+  "standfirst": "A parking platform that shows free spaces at every location in real time, logs entries and exits with the fee calculated, takes 30-minute reservations, and renders each location as a 3D model where cars come and go live.",
+  "steps": [
+   [
+    "Drivers arrive without knowing if there's space",
+    "In most parking lots the driver arrives without knowing whether there's a space. Staff track entries and exits on paper or from memory, which means queues at the gate, spaces assigned twice and an availability count nobody trusts. Parkway centralizes that control, and the database itself won't let a space be taken twice."
+   ],
+   [
+    "The database tells every screen",
+    "React and Three.js draw each location in 3D on top of a Node.js and Express API in TypeScript, backed by PostgreSQL. When a space changes, a database trigger fires pg_notify on commit, the backend relays it over WebSocket, and every open screen refreshes about 150 ms later. It runs on one server, or as a cluster with an Nginx gateway, stateless replicas, Redis locks, RabbitMQ with an outbox and a PostgreSQL replica."
+   ],
+   [
+    "Tested under pressure",
+    "Fifty simultaneous check-ins on ten spaces: ten accepted, forty rejected, no duplicates. In a load test with 100 users, run in November with everything on one computer, the 95th percentile was 11 ms for queries and 37 ms for check-ins across 26,600 requests with no errors. Prophet and a small neural network forecast occupancy for the next 24 hours, and the same frontend ships as an Android app through Capacitor."
+   ]
+  ],
+  "quote": [
+   "The driver knows if there's space before arriving.",
+   "From the Parkway README"
+  ],
+  "cap1": "Fig. 1 — Parkway's landing page",
+  "cap2": "Fig. 2 — Checking a car out from the 3D plan",
+  "stats": [
+   [
+    "182",
+    "automated tests"
+   ],
+   [
+    "95.6%",
+    "service line coverage"
+   ],
+   [
+    "37 ms",
+    "p95 check-in under load"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Sep–Dec 2026"
+   ],
+   [
+    "Frontend",
+    "React 18, TypeScript, Vite, Three.js"
+   ],
+   [
+    "Backend",
+    "Node.js, Express, PostgreSQL"
+   ],
+   [
+    "Real time",
+    "WebSocket with LISTEN/NOTIFY"
+   ],
+   [
+    "Scale",
+    "Nginx, Redis, RabbitMQ, replica"
+   ],
+   [
+    "Forecast",
+    "Prophet and a 6-8-1 neural network"
+   ],
+   [
+    "Mobile",
+    "Android via Capacitor, PWA"
+   ]
+  ],
+  "links": [
+   [
+    "Live",
+    "https://parkway-jz0g.onrender.com/"
+   ]
+  ],
+  "meta": [
+   "No. 003 · Business tools",
+   "Sep 2026"
+  ]
+ },
+ "guajiragua": {
+  "name": "Guajiragua",
+  "no": "002",
+  "line": "Groundwater-quality BI for La Guajira",
+  "built": "React + FastAPI",
+  "img": "assets/guajiragua.jpg",
+  "img2": "assets/guajiragua_trends.jpg",
+  "standfirst": "A business-intelligence system for groundwater quality in La Guajira, Colombia: 1,735 measurements from wells, cisterns and springs in 15 municipalities, behind a map, seasonal trends, threshold alerts and plain-language guidance for residents.",
+  "steps": [
+   [
+    "What do the numbers say about my well?",
+    "Field campaigns measured pH, conductivity, salinity, temperature and dissolved solids across 15 municipalities, but the numbers sat in a spreadsheet. Residents need to read about their own well in plain words; agencies need trends and alerts. Guajiragua draws both from the same data."
+   ],
+   [
+    "A Kimball warehouse and one rule",
+    "The source CSV is cleaned, with missing readings stored as nulls and coordinates converted from MAGNA-SIRGAS to WGS84, then loaded into a PostgreSQL star schema on Supabase. SQL functions do the aggregation, a FastAPI service on Render exposes them, and a React app on Netlify shows the map, trends, alerts and reports. Each source's municipality comes from its coordinates and the 2023 boundaries of DANE, Colombia's statistics office. A single rule on conductivity, salinity and pH, shared by the API, the ETL and the frontend, sorts every measurement into three levels: no problems detected, use with care, and not fit to drink."
+   ],
+   [
+    "Plain words for every source",
+    "The home page opens on a satellite map of La Guajira with a label for each of the 15 municipalities, coloured by the share of its sources with no problems detected. Tap one and its summary says it plainly: in Uribia, 4 in 10 sources aren't fit to drink. Residents can list the sources nearest their phone, with the location kept in the browser, and read what the measurements say about each one. Admins add measurement points, reports export to PDF, CSV and XLSX, and if the API is asleep the app runs on a copy of the data built into it."
+   ]
+  ],
+  "quote": [
+   "Every source is different: one can be fine and the one next to it not.",
+   "From Guajiragua's home page"
+  ],
+  "cap1": "Fig. 1 — The home page: every municipality on a satellite map",
+  "cap2": "Fig. 2 — Dry season against rainy season, municipality by municipality",
+  "stats": [
+   [
+    "1,735",
+    "measurements loaded"
+   ],
+   [
+    "15",
+    "municipalities"
+   ],
+   [
+    "1,701",
+    "sources checked"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, May–Dec 2026"
+   ],
+   [
+    "Warehouse",
+    "PostgreSQL star schema on Supabase"
+   ],
+   [
+    "API",
+    "FastAPI on Render"
+   ],
+   [
+    "App",
+    "React and Leaflet on Netlify"
+   ],
+   [
+    "Method",
+    "Kimball dimensional modelling"
+   ],
+   [
+    "Data",
+    "Colombian Geological Survey, Corpoguajira"
+   ]
+  ],
+  "links": [
+   [
+    "Live",
+    "https://majestic-biscuit-1790f6.netlify.app"
+   ]
+  ],
+  "meta": [
+   "No. 002 · Data",
+   "May 2026"
+  ]
+ },
+ "battiolab": {
+  "name": "Battiolab",
+  "no": "001",
+  "line": "ERP for an electric-vehicle store",
+  "built": "TypeScript + Electron",
+  "img": "assets/battiolab.jpg",
+  "img2": "assets/battiolab_invoice.jpg",
+  "standfirst": "A desktop ERP for an electric-vehicle store and workshop in Colombia: sales with numbered invoices, inventory, receivables, customers and staff records, on a REST API with MongoDB.",
+  "steps": [
+   [
+    "One shop, six jobs",
+    "An electric-vehicle store and workshop has to sell, number its invoices, watch its stock, record what suppliers deliver, chase receivables and keep staff records. Battiolab puts all of it in one desktop app with six modules: home, sales, inventory, customers, employees and company."
+   ],
+   [
+    "Rules live on the server",
+    "An Electron shell runs a React, TypeScript and Material UI interface that talks only to an Express API over JWT. The API applies every business rule before anything reaches MongoDB: totals, VAT, invoice numbering, stock and permissions. Invoices are immutable and are voided with a credit note, and Colombian IDs, NIT check digits and phone numbers are validated."
+   ],
+   [
+    "Installable, backed up, tested",
+    "Version 1.4.0 ships a Windows installer, built by GitHub Actions on every release, that starts the API on its own. The server backs itself up at startup and every 24 hours, keeping one copy a day for the 14 most recent days. The invoicing, inventory, account and backup rules have automated tests, and the API has also been tested against MongoDB 7."
+   ]
+  ],
+  "quote": [
+   "Invoices are immutable: they're voided with a credit note.",
+   "From the Battiolab README"
+  ],
+  "cap1": "Fig. 1 — The home dashboard: income, sales and inventory",
+  "cap2": "Fig. 2 — A sales document with its numbering resolution and VAT by rate",
+  "stats": [
+   [
+    "6",
+    "modules in one app"
+   ],
+   [
+    "14",
+    "days of automatic backups"
+   ],
+   [
+    "1.4.0",
+    "current version"
+   ]
+  ],
+  "specs": [
+   [
+    "Built",
+    "Solo, Aug 2025 – Dec 2026"
+   ],
+   [
+    "Desktop",
+    "Electron 45"
+   ],
+   [
+    "Interface",
+    "React 18, TypeScript, Material UI 5, Vite"
+   ],
+   [
+    "API",
+    "Node.js, Express 4, Mongoose 9"
+   ],
+   [
+    "Data",
+    "MongoDB"
+   ],
+   [
+    "Quality",
+    "Jest, Supertest, ESLint, GitHub Actions"
+   ]
+  ],
+  "links": [
+   [
+    "Site",
+    "https://bfailach.github.io/Battiolab/"
+   ]
+  ],
+  "meta": [
+   "No. 001 · Business tools",
+   "Aug 2025"
+  ]
+ }
+}

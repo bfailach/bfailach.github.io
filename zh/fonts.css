@@ -1,0 +1,6 @@
+/* Chinese fonts, cut down to the characters this site uses. */
+@font-face{font-family:"Noto Sans SC";src:url(../assets/fonts/noto-sans-sc-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(../assets/fonts/noto-sans-sc-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(../assets/fonts/noto-sans-sc-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url(../assets/fonts/noto-serif-sc-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Long Cang";src:url(../assets/fonts/long-cang-400.woff2) format("woff2");font-weight:400;font-display:swap}

@@ -41,7 +41,7 @@ document.querySelectorAll('[data-act=motion]').forEach((b) => b.addEventListener
   paintStill();
 }));
 const tick = () => {
-  if (still && document.querySelector('[data-clock]').textContent.indexOf('-') < 0) return;
+  if (still && document.querySelector('[data-clock=time]').textContent.indexOf('-') < 0) return;
   const d = new Date();
   const h = d.getHours();
   const vals = {

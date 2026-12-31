@@ -24,11 +24,12 @@ function lines(g, text, w) {
   return [...out, line.trimEnd()];
 }
 
-function printer(bg) {
+function printer(bg, k) {
   const c = document.createElement('canvas');
-  c.width = PW;
-  c.height = PH;
+  c.width = PW * k;
+  c.height = PH * k;
   const g = c.getContext('2d');
+  g.scale(k, k);
   g.fillStyle = bg;
   g.fillRect(0, 0, PW, PH);
   g.textBaseline = 'alphabetic';
@@ -52,7 +53,11 @@ function printer(bg) {
 const load = (src) =>
   new Promise((ok) => {
     const i = new Image();
-    i.onload = () => ok(i);
+    i.onload = () =>
+      i.decode().then(
+        () => ok(i),
+        () => ok(i),
+      );
     i.onerror = () => ok(null);
     i.src = new URL('../' + src, import.meta.url);
   });
@@ -64,7 +69,9 @@ const PAPER = '#FBF8F1',
   INK = '#161616',
   M = 96;
 
-export async function printPages(d, look, art) {
+// Prints the five pages one frame at a time and hands each to done(index, canvas); stops if that returns false.
+export async function printPages(d, look, art, scale, done) {
+  const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
   let [a, b] = await Promise.all([d.img && load(d.img), d.img2 && load(d.img2)]);
   if (!a) {
     a = document.createElement('canvas');
@@ -90,7 +97,8 @@ export async function printPages(d, look, art) {
   };
 
   // 2: opening picture
-  const p2 = printer(look.bg);
+  await pause(420); // let it lift off first
+  const p2 = printer(look.bg, scale);
   {
     const { g, wrap } = p2;
     g.fillStyle = look.big;
@@ -120,7 +128,9 @@ export async function printPages(d, look, art) {
   }
 
   // 3: headline
-  const p3 = printer(PAPER);
+  if (!done(0, p2.c)) return;
+  await pause(30);
+  const p3 = printer(PAPER, scale);
   {
     const { g, wrap, fit } = p3;
     g.fillStyle = '#C42617';
@@ -142,7 +152,9 @@ export async function printPages(d, look, art) {
   }
 
   // 4: how it works
-  const p4 = printer(PAPER);
+  if (!done(1, p3.c)) return;
+  await pause(30);
+  const p4 = printer(PAPER, scale);
   {
     const { g, wrap, fit } = p4;
     const h = b ? (PW * b.height) / b.width : 0;
@@ -158,7 +170,9 @@ export async function printPages(d, look, art) {
   }
 
   // 5: results
-  const p5 = printer(PAPER);
+  if (!done(2, p4.c)) return;
+  await pause(30);
+  const p5 = printer(PAPER, scale);
   {
     const { g, wrap, fit } = p5;
     g.fillStyle = look.bg;
@@ -194,7 +208,9 @@ export async function printPages(d, look, art) {
   }
 
   // back cover
-  const p6 = printer(look.bg);
+  if (!done(3, p5.c)) return;
+  await pause(30);
+  const p6 = printer(look.bg, scale);
   {
     const { g, wrap } = p6;
     g.fillStyle = look.big;
@@ -206,20 +222,21 @@ export async function printPages(d, look, art) {
     g.font = MONO(28, 500);
     g.fillText(d.built.toUpperCase(), M, 1480);
   }
-  return [p2, p3, p4, p5, p6].map((p) => p.c);
+  done(4, p6.c);
 }
 
 /* ---------- a sheet ---------- */
+const BLANK = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+BLANK.colorSpace = THREE.SRGBColorSpace;
+BLANK.needsUpdate = true;
+
 class Sheet {
-  constructor(front, back, gloss = '#050505') {
+  constructor(gloss = '#050505') {
     const geo = (this.geo = new THREE.PlaneGeometry(1, ASPECT, SEG, ROW));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 4);
-    const paper = (map, side) => new THREE.MeshPhongMaterial({ map, side, specular: gloss, shininess: 45 });
-    this.front = new THREE.Mesh(geo, paper(front, THREE.FrontSide));
-    this.back = new THREE.Mesh(geo, paper(back, THREE.BackSide));
-    this.front.material.shadowSide = THREE.DoubleSide;
-    this.front.castShadow = true;
-    this.front.receiveShadow = this.back.receiveShadow = true;
+    // every material always has a picture, so changing pages never builds a new shader
+    this.front = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ map: BLANK, side: THREE.FrontSide, specular: gloss, shininess: 45 }));
+    this.back = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: BLANK, side: THREE.BackSide }));
     this.group = new THREE.Group();
     this.group.add(this.front, this.back);
     this.t = 0;
@@ -255,12 +272,12 @@ class Sheet {
 }
 
 export class Magazine {
-  constructor(id, coverTex, edge) {
-    this.id = id;
-    this.step = 0;
+  constructor() {
     this.open = 0;
-    this.sheets = [new Sheet(coverTex, null, '#0c0c0c'), new Sheet(null, null), new Sheet(null, null)];
-    this.pages = null;
+    this.pagePx = 1;
+    this.pos = new THREE.Vector3();
+    this.rot = new THREE.Vector3();
+    this.sheets = [new Sheet('#0c0c0c'), new Sheet(), new Sheet()];
     this.root = new THREE.Group();
     this.tilt = new THREE.Group();
     this.body = new THREE.Group();
@@ -272,50 +289,50 @@ export class Magazine {
       side = new THREE.MeshLambertMaterial({ color: '#e9e3d5' });
     this.block = new THREE.Mesh(new THREE.BoxGeometry(1, ASPECT, T), [
       side,
-      new THREE.MeshLambertMaterial({ color: edge }),
+      new THREE.MeshLambertMaterial({ map: BLANK }),
       side,
       side,
       side,
-      new THREE.MeshLambertMaterial({ color: edge }),
+      new THREE.MeshLambertMaterial({ map: BLANK }),
     ]);
     this.block.position.set(0.5, 0, T / 2);
-    this.block.castShadow = this.block.receiveShadow = true;
     this.body.add(this.block);
     this.body.position.x = -0.5;
     this.drag = null;
     this.shape();
   }
-  setPages(canvases, edge) {
-    // printed when picked up, thrown away later: eight full issues would not fit in a phone's graphics memory
-    this.pages?.forEach((t) => t.dispose());
-    this.pages =
-      canvases &&
-      canvases.map((c, i) => {
-        const p = new THREE.CanvasTexture(c);
-        p.colorSpace = THREE.SRGBColorSpace;
-        p.anisotropy = 8;
-        if (i === 0 || i === 2) {
-          p.wrapS = THREE.RepeatWrapping;
-          p.repeat.x = -1;
-          p.offset.x = 1;
-        }
-        return p;
-      });
-    const [p2, p3, p4, p5, back] = this.pages || [],
-      [a, b, c] = this.sheets,
-      put = (m, t, bare = '#fff') => {
-        m.map = t || null;
-        m.color.set(t ? '#fff' : bare);
-        m.needsUpdate = true;
-      };
-    put(a.back.material, p2);
-    put(b.front.material, p3);
-    put(b.back.material, p4);
-    put(c.front.material, p5);
-    put(this.block.material[5], back, edge);
+  setCover(map) {
+    this.cover.material.map = map;
+  }
+  pageTexture(canvas, i) {
+    const p = new THREE.CanvasTexture(canvas);
+    p.colorSpace = THREE.SRGBColorSpace;
+    p.anisotropy = 4;
+    if (i === 0 || i === 2) {
+      // left-hand pages are seen from behind
+      p.wrapS = THREE.RepeatWrapping;
+      p.repeat.x = -1;
+      p.offset.x = 1;
+    }
+    return p;
+  }
+  setPages(pages, edge) {
+    const [a, b, c] = this.sheets,
+      faces = [a.back, b.front, b.back, c.front];
+    faces.forEach((f, i) => {
+      f.material.map = pages[i] || BLANK;
+    });
+    this.block.material[5].map = pages[4] || BLANK;
+    this.block.material[5].color.set(pages[4] ? '#fff' : edge);
+    this.block.material[1].color.set(edge);
   }
   get cover() {
     return this.sheets[0].front;
+  }
+  close() {
+    for (const s of this.sheets) s.t = s.v = s.goal = 0;
+    this.drag = null;
+    this.shape();
   }
   go(leaves) {
     this.sheets[0].goal = leaves > 0 ? 1 : 0;
@@ -360,6 +377,12 @@ export class Magazine {
       }
     }
     this.shape();
+    // a page in mid-turn darkens the pages on either side of it
+    const [a, b, c] = this.sheets,
+      dim = (s) => 1 - 0.22 * Math.sin(Math.PI * THREE.MathUtils.clamp(s.t, 0, 1));
+    b.front.material.color.setScalar(dim(a));
+    c.front.material.color.setScalar(dim(b));
+    a.back.material.color.setScalar(dim(b));
     return busy;
   }
 }

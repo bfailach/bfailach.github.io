@@ -36,7 +36,7 @@ const CHECKS = [
   {
     name: 'Images described',
     run: () => all('.site img').filter((e) => !e.hasAttribute('alt')),
-    plant: swap(() => one('.poster img'), 'alt'),
+    plant: swap(() => one('.mag img'), 'alt'),
   },
   {
     name: 'Controls named',

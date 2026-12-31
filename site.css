@@ -87,7 +87,6 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
 @keyframes ride{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
 .ticker{animation:tick 45s linear infinite}
@@ -108,8 +107,6 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .burst{animation:spin 24s linear infinite}
 .bike{animation:bob 1.2s ease-in-out infinite}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin 2s linear infinite}
-.steam{animation:rise 2.8s ease-in-out infinite}
-.steam2{animation:rise 2.8s ease-in-out 1.4s infinite}
 .todo:hover{background:#F2C230;color:#161616}
 .mast-row{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:16px 40px}
 .site-head{position:relative;z-index:3}
@@ -151,7 +148,7 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 .flip-btn{display:none!important}
 }
 @media (prefers-reduced-motion: reduce){
-.ticker,.burst,.bike,.wheel,.steam,.steam2,.cover:hover .doodle{animation:none}
+.ticker,.burst,.bike,.wheel,.cover:hover .doodle{animation:none}
 .cover,.badge,.leaf{transition:none}
 .ride{display:none}
 }

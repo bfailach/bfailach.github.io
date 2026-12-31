@@ -22,17 +22,29 @@ html{scrollbar-gutter:stable}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;font-size:15px}
 .links .icon-btn{justify-content:center;width:44px;padding:0;border:2px solid var(--ink)}
-/* The eight issues from the side, in a pile. */
-.pile{margin:18px 0 0}
-.pile ol{list-style:none;margin:0;padding:0 0 2px;border-bottom:4px solid var(--ink)}
-.pile a{display:flex;align-items:center;gap:14px;height:54px;padding:0 16px;border-radius:3px;text-decoration:none;background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 78%,rgba(0,0,0,.26));box-shadow:0 1px 0 rgba(0,0,0,.35),0 0 0 1px rgba(128,128,128,.28);transition:translate .2s ease-out}
-.pile a:hover{translate:14px 0}
-.pile b{font:400 28px/1 'Abril Fatface','Noto Serif SC',serif;white-space:nowrap}
-.pile .no,.pile .mo{font:500 12px/1 'DM Mono','Noto Sans SC',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.pile .mo{margin-left:auto}
-.pile figcaption{padding-top:12px;font:400 12px/1.4 'DM Mono','Noto Sans SC',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-@media (max-width:359px){.pile .mo{display:none}}
-@media (max-width:480px){.pile a{height:48px;gap:10px;padding:0 12px}.pile b{font-size:23px}.pile .no,.pile .mo{font-size:11px}}
+/* The editor's letter, beside six numbers that link to where they come from. */
+.letter{margin-top:120px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:48px clamp(32px,4.4vw,72px)}
+.letter-text{display:flex;flex-direction:column;gap:20px}
+.letter-text h2{margin:0;font:400 clamp(52px,6.2vw,104px)/.9 'Abril Fatface','Noto Serif SC',Georgia,serif;letter-spacing:-.01em}
+.letter-text p{font-size:clamp(17px,1.35vw,22px);line-height:1.5;margin:0}
+.letter-text p:first-child{font:400 12px/1.4 'DM Mono','Noto Sans SC',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.letter-text .signed{font:400 clamp(28px,2.6vw,38px)/1.1 'Abril Fatface',Georgia,serif;color:var(--red-text)}
+.numbers{order:-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:8px}
+.numbers li{grid-column:span 10}.numbers li:nth-child(2){grid-column:span 16}
+.numbers li:nth-child(3){grid-column:span 15}.numbers li:nth-child(4){grid-column:span 11}
+.numbers li:nth-child(5){grid-column:span 11}.numbers li:nth-child(6){grid-column:span 15}
+.numbers a{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;padding:18px 20px 20px;text-decoration:none;font-size:clamp(15px,1.2vw,19px);line-height:1.25;font-weight:700}
+.numbers b{font:400 clamp(46px,6.6vw,118px)/.9 'Abril Fatface',Georgia,serif;transform-origin:0 100%;transition:transform .2s ease-out}
+.numbers a:hover b{transform:scale(1.06)}
+.numbers i{font-style:normal;font-weight:500}
+.night .numbers li:nth-child(5) a{box-shadow:inset 0 0 0 2px #6b5a22}
+.letter dl{grid-column:1/-1;margin:0;border-top:4px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
+.letter dl div{padding:14px 0;border-bottom:1px solid var(--ink)}
+.letter dt{font:400 12px/1.4 'DM Mono','Noto Sans SC',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.letter dd{margin:4px 0 0;font-size:17px;line-height:1.4;font-weight:600}
+@media (max-width:900px){.letter{grid-template-columns:minmax(0,1fr)}.numbers{order:0}.letter dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.numbers{gap:6px}.numbers a{padding:14px 14px 16px}.letter dl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:350px){.numbers a{padding:12px 9px 14px;font-size:13px}.numbers b{font-size:40px}}
 #scrim{position:fixed;inset:0;z-index:40;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .45s}
 #gl{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
 #hold{position:fixed;inset:0;z-index:42;display:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-family:'Archivo','Noto Sans SC',system-ui,sans-serif;color:var(--ink)}
@@ -53,4 +65,4 @@ html{scrollbar-gutter:stable}
 .bar .btn{padding:0 12px;font-size:14px}#say{font-size:14px}
 .bar .btn[disabled],.bar.in #live,.bar:not(.end) #read{display:none}
 }
-@media (prefers-reduced-motion:reduce){#scrim,.mag,.pile a{transition:none}.mag canvas{animation:none}}
+@media (prefers-reduced-motion:reduce){#scrim,.mag,.numbers b{transition:none}.mag canvas{animation:none}}

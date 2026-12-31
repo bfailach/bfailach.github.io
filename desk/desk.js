@@ -1,11 +1,9 @@
-// The desk. Eight magazines rest on the page as ordinary elements: an image each, and a canvas
+// The desk. Six magazines rest on the page as ordinary elements: an image each, and a canvas
 // for the one cover that is running. The 3D code (hand.js) loads once the page has settled and
 // draws only while a magazine is in the reader's hands.
 import { lang, t } from './i18n.js';
 import { AuditorCover } from './covers/auditor.js';
 import { EntreLineasCover } from './covers/entrelineas.js';
-import { TollgateCover } from './covers/tollgate.js';
-import { CyberdeckCover } from './covers/cyberdeck.js';
 import { ChimedesCover } from './covers/chimedes.js';
 import { GuajiraguaCover } from './covers/guajiragua.js';
 import { BattiolabCover } from './covers/battiolab.js';
@@ -14,8 +12,6 @@ import { BattiolabCover } from './covers/battiolab.js';
 const COVERS = {
   auditor: AuditorCover,
   entrelineas: EntreLineasCover,
-  tollgate: TollgateCover,
-  cyberdeck: CyberdeckCover,
   chimedes: ChimedesCover,
   guajiragua: GuajiraguaCover,
   battiolab: BattiolabCover,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bryan Failach — portfolio</title>
 <meta name="description" content="A developer portfolio laid out like a Japanese city-boy magazine. Six 3D magazines lie on the page, each with a working cover: pick one up, play it and turn its pages.">
@@ -10,8 +10,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://bfailach.github.io/">
 <link rel="preload" href="assets/fonts/abril-fatface-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="desk/desk.css?v=8e4c406e">
+<link rel="stylesheet" href="desk/desk.css?v=9dcb4fd0">
 <link rel="stylesheet" href="site.css?v=1dca2159">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bryan Failach"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://bfailach.github.io/"><meta property="og:title" content="Bryan Failach — portfolio"><meta property="og:description" content="A developer portfolio laid out like a Japanese city-boy magazine. Six 3D magazines lie on the page, each with a working cover: pick one up, play it and turn its pages.">
+<meta property="og:image" content="https://bfailach.github.io/assets/social/home.en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +22,7 @@
 <div class="wrap" style="max-width: 1760px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 80px); box-sizing: border-box">
 <header id="top" class="site-head" style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--ink)">
 <a href="#top" class="brand" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none">Bryan Failach<span class="brand-role" style="padding-left: 0.5em">— Developer</span></a>
-<nav aria-label="Main" class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px"><a href="issues.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">Issues</a><a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">About</a><a href="#week" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">This Week</a><a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px">Contact</a></nav>
+<nav aria-label="Main" class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px"><a href="issues.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">Issues</a><a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">About</a><a href="#updates" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">Updates</a><a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px">Contact</a></nav>
 <div class="site-tools" style="display: flex; align-items: center; gap: 4px"><button type="button" class="theme-btn" data-act="night" aria-pressed="false" aria-label="Night edition" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500"><span class="ico-moon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/><path d="M16.5 4.5v3M15 6h3"/></svg></span><span class="ico-sun" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></span><span class="lbl"><span data-theme-label>Night edition</span></span></button><span class="langs"><a href="index.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="es/index.html" lang="es" hreflang="es">ES</a><a href="zh/index.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></span></div>
 </header>
 <main id="main" tabindex="-1">
@@ -86,36 +89,16 @@
 </div>
 </section>
 
-<section id="week" style="margin-top: 120px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 4px solid var(--ink); padding-bottom: 14px">
-<h2 style="margin: 0; font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: clamp(52px, 12vw, 88px); line-height: 0.9; letter-spacing: -0.01em">This Week</h2>
-<p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">From the commit log · Local time <span data-clock="time">--:--:--</span></p>
-</div>
-<div style="margin-top: 32px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"><div style="border: 2px solid var(--ink); background: #F2C230; color: #161616; padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Thu 24</span><span style="background: #D42A1A; color: #FFFFFF; font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px">Latest</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">Parkway</span>
-<span style="font-size: 15px; line-height: 1.35">Version 1.7.2: customer accounts with Google, and an Android welcome screen that shows free spaces</span>
-</div><div style="border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Thu 24</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">Guajiragua</span>
-<span style="font-size: 15px; line-height: 1.35">All 15 municipalities, assigned from coordinates, and a notice on what the data can't tell</span>
-</div><div style="border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Thu 24</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">Chimedes</span>
-<span style="font-size: 15px; line-height: 1.35">Version 0.1.2, with fixes to memory safety and the audio thread</span>
-</div><div style="border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Thu 24</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">Entre líneas</span>
-<span style="font-size: 15px; line-height: 1.35">Assistant conversations are now deleted 90 days after the last message</span>
-</div><div style="border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Thu 24</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">Battiolab</span>
-<span style="font-size: 15px; line-height: 1.35">Version 1.4.0, with fixes to sessions, permissions and invoice numbering</span>
-</div><div style="border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 14px; min-height: 170px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px"><span style="font-family: 'Abril Fatface', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1">Wed 23</span></div>
-<span style="font-family: 'Archivo', system-ui, sans-serif; font-stretch: 75%; font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1">The auditor</span>
-<span style="font-size: 15px; line-height: 1.35">Limits on every audit, and corrected scoring</span>
-</div></div></div>
+<section id="updates">
+<div class="updates-head"><h2>Latest updates</h2><p>Straight from GitHub · Local time <span data-clock="time">--:--:--</span></p></div>
+<ul class="updates" data-latest="Latest" style="--latest: 'Latest'">
+<li data-repo="Parkway" data-date="2026-12-24"><time datetime="2026-12-24">24 Dec 2026</time><h3><a href="parkway.html">Parkway</a></h3><p>Version 1.7.2: customer accounts with Google, and an Android welcome screen that shows free spaces</p></li>
+<li data-repo="Guajiragua" data-date="2026-12-24"><time datetime="2026-12-24">24 Dec 2026</time><h3><a href="guajiragua.html">Guajiragua</a></h3><p>All 15 municipalities, assigned from coordinates, and a notice on what the data can't tell</p></li>
+<li data-repo="Chimedes" data-date="2026-12-24"><time datetime="2026-12-24">24 Dec 2026</time><h3><a href="chimedes.html">Chimedes</a></h3><p>Version 0.1.2, with fixes to memory safety and the audio thread</p></li>
+<li data-repo="Entre-lineas" data-date="2026-12-24"><time datetime="2026-12-24">24 Dec 2026</time><h3><a href="entrelineas.html">Entre líneas</a></h3><p>Assistant conversations are now deleted 90 days after the last message</p></li>
+<li data-repo="Battiolab" data-date="2026-12-24"><time datetime="2026-12-24">24 Dec 2026</time><h3><a href="battiolab.html">Battiolab</a></h3><p>Version 1.4.0, with fixes to sessions, permissions and invoice numbering</p></li>
+<li data-repo="The-auditor" data-date="2026-12-23"><time datetime="2026-12-23">23 Dec 2026</time><h3><a href="auditor.html">The auditor</a></h3><p>Limits on every audit, and corrected scoring</p></li>
+</ul>
 </section>
 
 <section id="about" class="letter">
@@ -169,6 +152,7 @@
 <div class="bar"><button type="button" class="btn" id="back">Put it back</button><button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn" id="next">Open the issue</button><a class="btn" id="live" href="#issues">Live</a><a class="btn" id="read" href="issues.html">Read the feature</a></div>
 </div>
 <script src="site.js?v=0226aaeb"></script>
+<script type="module" src="updates.js?v=b2a1c406"></script>
 <script type="module" src="desk/desk.js?v=cb0fad44"></script>
 </body>
 </html>

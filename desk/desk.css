@@ -45,6 +45,20 @@ html{scrollbar-gutter:stable}
 @media (max-width:900px){.letter{grid-template-columns:minmax(0,1fr)}.numbers{order:0}.letter dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.numbers{gap:6px}.numbers a{padding:14px 14px 16px}.letter dl{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:350px){.numbers a{padding:12px 9px 14px;font-size:13px}.numbers b{font-size:40px}}
+/* What changed last, project by project. */
+#updates{margin-top:120px}
+.updates-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:4px solid var(--ink);padding-bottom:14px}
+.updates-head h2{margin:0;font:400 clamp(48px,11vw,88px)/1.08 'Abril Fatface','Noto Serif SC',Georgia,serif;letter-spacing:-.01em}
+.updates-head p{margin:0;font:400 12px/1.4 'DM Mono','Noto Sans SC',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.updates{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.updates li{display:flex;flex-direction:column;gap:8px;min-height:170px;padding:14px;border:2px solid var(--ink);background:var(--card)}
+.updates li:first-child{background:#F2C230;color:#161616}
+.updates time{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font:400 20px/1.1 'Abril Fatface','Noto Serif SC',Georgia,serif}
+.updates li:first-child time::after{content:var(--latest);padding:3px 6px;background:#D42A1A;color:#fff;font:400 11px/1.2 'DM Mono','Noto Sans SC',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.updates h3{margin:0;font:900 19px/1 'Archivo','Noto Sans SC',system-ui,sans-serif;font-stretch:75%;text-transform:uppercase}
+.updates h3 a{color:inherit;text-decoration:none}.updates h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.updates p{margin:0;font-size:15px;line-height:1.35}
+@media (max-width:480px){.updates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #scrim{position:fixed;inset:0;z-index:40;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .45s}
 #gl{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
 #hold{position:fixed;inset:0;z-index:42;display:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-family:'Archivo','Noto Sans SC',system-ui,sans-serif;color:var(--ink)}

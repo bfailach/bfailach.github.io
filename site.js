@@ -8,18 +8,13 @@ const ALL = {
 };
 const L = ALL[lang] || ALL.en;
 const pad = (n) => String(n).padStart(2, '0');
-let night;
-try { night = JSON.parse(localStorage.getItem('night')); } catch (e) { night = null; }
-const viewer = root.dataset.theme;
-if (night === null || night === undefined) {
-  const h = new Date().getHours();
-  night = viewer === 'dark' ? true : viewer === 'light' ? false : (h >= 19 || h < 6);
-}
+let night = root.classList.contains('night'); // set by theme.js before the first paint
 const paint = () => {
   root.classList.toggle('night', night);
   document.querySelectorAll('[data-act=night]').forEach((b) => b.setAttribute('aria-checked', String(night)));
 };
 paint();
+addEventListener('night', (e) => { night = e.detail; paint(); });
 document.querySelectorAll('[data-act=night]').forEach((b) => b.addEventListener('click', () => {
   night = !night;
   try { localStorage.setItem('night', JSON.stringify(night)); } catch (e) {}

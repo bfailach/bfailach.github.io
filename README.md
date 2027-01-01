@@ -85,4 +85,4 @@ Every push to `main` is deployed by GitHub Pages.
 Designed and built by Bryan Failach. The layout is inspired by the covers of the Japanese magazine *Popeye*; the site is not affiliated with it.
 
 - [three.js](https://threejs.org), MIT License
-- Fonts: Abril Fatface, Archivo, DM Mono, Caveat, Noto Sans SC, Noto Serif SC and Long Cang, all under the SIL Open Font License
+- Fonts: Abril Fatface, Archivo, Spline Sans Mono, DM Mono, Caveat, Noto Sans SC, Noto Serif SC and Long Cang, all under the SIL Open Font License

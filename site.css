@@ -93,7 +93,7 @@ a{color:var(--ink)}a:hover{color:#D42A1A}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
 @keyframes ride{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
-.ticker{animation:tick 45s linear infinite}
+.ticker{animation:tick 59s linear infinite}
 .ticker-wrap{z-index:2}
 .ticker-wrap:hover .ticker,.ticker-wrap:focus-within .ticker{animation-play-state:paused}
 .ico-play{display:none}

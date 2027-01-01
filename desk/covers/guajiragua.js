@@ -1,6 +1,6 @@
 // 002 Guajiragua: a pool with real ripples
-import { t } from '../i18n.js';
-import { Cover, W, H, clamp, pick } from './cover.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { Cover, W, H, clamp, pick } from './cover.js?v=b0b7113f';
 
 const GW = 225,
   GH = 178,

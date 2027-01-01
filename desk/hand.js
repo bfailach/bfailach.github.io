@@ -2,9 +2,9 @@
 // One world unit is one CSS pixel on the page plane (z = 0), so it leaves from its exact place.
 // Nothing here runs, or is even on the page, while every magazine is resting.
 import * as THREE from './vendor/three.module.min.js';
-import { lang, t } from './i18n.js';
-import { Magazine, printPages, ASPECT } from './paper.js';
-import { ParkwayCover } from './covers/parkway.js';
+import { lang, t } from './i18n.js?v=b0b7113f';
+import { Magazine, printPages, ASPECT } from './paper.js?v=b0b7113f';
+import { ParkwayCover } from './covers/parkway.js?v=b0b7113f';
 
 const $ = (s) => document.querySelector(s),
   root = document.documentElement;
@@ -45,7 +45,7 @@ function shadowTexture() {
 export async function create({ still, night, cover, onRest }) {
   const canvas = $('#gl');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  const ISSUES = await (await fetch(new URL(`./issues.${lang}.json`, import.meta.url))).json();
+  const ISSUES = await (await fetch(new URL(`./issues.${lang}.json${new URL(import.meta.url).search}`, import.meta.url))).json();
   renderer.shadowMap.enabled = true; // only Parkway's little car park casts real shadows
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 

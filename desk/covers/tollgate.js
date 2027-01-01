@@ -1,6 +1,6 @@
 // 006 Tollgate: strike out what the scanners catch
-import { t } from '../i18n.js';
-import { Cover, W, H, INK, RED, YEL, mono, cond, sans, clamp } from './cover.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { Cover, W, H, INK, RED, YEL, mono, cond, sans, clamp } from './cover.js?v=b0b7113f';
 
 // [code, the flagged part, tool, why]
 const CODE = [

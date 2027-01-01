@@ -1,6 +1,6 @@
 // 001 Battiolab: a sale fills itself in
-import { lang, t } from '../i18n.js';
-import { Cover, INK, mono, cond, sans } from './cover.js';
+import { lang, t } from '../i18n.js?v=b0b7113f';
+import { Cover, INK, mono, cond, sans } from './cover.js?v=b0b7113f';
 
 const GOODS = [
   ['Batería 72 V', 2450000, 'BATTERY'],

@@ -1,7 +1,7 @@
 // 008 The auditor: really audits the page it lies on
-import { t } from '../i18n.js';
-import { Cover, W, H, INK, RED, CYAN, mono, cond, sans, clamp } from './cover.js';
-import { face } from './face.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { Cover, W, H, INK, RED, CYAN, mono, cond, sans, clamp } from './cover.js?v=b0b7113f';
+import { face } from './face.js?v=b0b7113f';
 
 const lum = (c) => {
   const [r, g, b] = (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map((v) => {

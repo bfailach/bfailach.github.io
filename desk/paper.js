@@ -1,7 +1,7 @@
 // A magazine made of bending sheets. Each sheet is integrated segment by segment along its width,
 // so the paper curves without stretching.
 import * as THREE from './vendor/three.module.min.js';
-import { t } from './i18n.js';
+import { t } from './i18n.js?v=b0b7113f';
 
 const SEG = 36,
   ROW = 10,

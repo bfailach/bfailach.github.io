@@ -1,6 +1,6 @@
 // 009 Orbish: one word of the sentence is wrong. Tap it, and Orby puts it right
-import { t } from '../i18n.js';
-import { Cover, W, INK, RED, mono, sans, clamp } from './cover.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { Cover, W, INK, RED, mono, sans, clamp } from './cover.js?v=b0b7113f';
 
 const SAY = [
   ['ITALIANO', 'Ieri sera ho andato al cinema.', 2, 'sono', 'Last night I went to the cinema.', 'Andare takes essere in the past.'],

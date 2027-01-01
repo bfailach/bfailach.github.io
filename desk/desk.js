@@ -1,12 +1,12 @@
 // The desk. Six magazines rest on the page as ordinary elements: an image each, and a canvas
 // for the one cover that is running. The 3D code (hand.js) loads once the page has settled and
 // draws only while a magazine is in the reader's hands.
-import { lang, t } from './i18n.js';
-import { OrbishCover } from './covers/orbish.js';
-import { AuditorCover } from './covers/auditor.js';
-import { EntreLineasCover } from './covers/entrelineas.js';
-import { ChimedesCover } from './covers/chimedes.js';
-import { GuajiraguaCover } from './covers/guajiragua.js';
+import { lang, t } from './i18n.js?v=b0b7113f';
+import { OrbishCover } from './covers/orbish.js?v=b0b7113f';
+import { AuditorCover } from './covers/auditor.js?v=b0b7113f';
+import { EntreLineasCover } from './covers/entrelineas.js?v=b0b7113f';
+import { ChimedesCover } from './covers/chimedes.js?v=b0b7113f';
+import { GuajiraguaCover } from './covers/guajiragua.js?v=b0b7113f';
 
 // Parkway's cover is itself a 3D scene, so it comes with hand.js and rests as an image.
 const COVERS = {
@@ -98,7 +98,7 @@ new MutationObserver(() => {
 
 /* ---------- picking one up ---------- */
 let loading = null;
-const hand = () => (loading ||= import('./hand.js').then((m) => m.create({ still, night, cover, onRest: rest })));
+const hand = () => (loading ||= import('./hand.js?v=b0b7113f').then((m) => m.create({ still, night, cover, onRest: rest })));
 function rest(item) {
   held = false;
   if (COVERS[item.id]) {

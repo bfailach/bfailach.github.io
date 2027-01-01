@@ -1,6 +1,6 @@
 // What the canvas covers share. Each cover lists its spots (things you can press) and this class
 // turns them into hover, click and keyboard control. Covers are drawn in 900 by 1200 units.
-import { t } from '../i18n.js';
+import { t } from '../i18n.js?v=b0b7113f';
 
 export const W = 900,
   H = 1200,

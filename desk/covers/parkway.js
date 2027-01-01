@@ -1,8 +1,8 @@
 // The Parkway cover: a small 3D parking lot rendered into a texture.
 // Click a bay: a parked car leaves, or a new one arrives and parks.
 import * as THREE from '../vendor/three.module.min.js';
-import { t } from '../i18n.js';
-import { masthead, label } from './cover.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { masthead, label } from './cover.js?v=b0b7113f';
 
 const W = 900,
   H = 1200,

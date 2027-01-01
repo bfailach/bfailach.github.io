@@ -1,6 +1,6 @@
 // 007 Entre líneas: margin notes write themselves
-import { lang, t } from '../i18n.js';
-import { Cover, W, INK, RED, YEL, mono, clamp } from './cover.js';
+import { lang, t } from '../i18n.js?v=b0b7113f';
+import { Cover, W, INK, RED, YEL, mono, clamp } from './cover.js?v=b0b7113f';
 
 const BOOK = {
   en: [

@@ -1,7 +1,7 @@
 // The Cyberdeck cover: a playable breach puzzle drawn on a 2D canvas.
 // Rules: pick from the top row, then alternate column / row. Upload both daemons before the buffer fills.
-import { t } from '../i18n.js';
-import { masthead, label } from './cover.js';
+import { t } from '../i18n.js?v=b0b7113f';
+import { masthead, label } from './cover.js?v=b0b7113f';
 
 const W = 900,
   H = 1200,

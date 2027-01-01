@@ -8,8 +8,9 @@
 @media (min-width:860px) and (max-width:1199px){.intro{grid-template-rows:auto 1fr}.intro p+p{top:0;align-self:center;font-size:17px;line-height:1.32}}
 .desk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:22px}
 .desk-head h2{margin:0;font-family:'Archivo','Noto Sans SC',system-ui,sans-serif;font-stretch:75%;font-weight:900;font-size:22px;text-transform:uppercase}
-.how{flex:1 1 16em;margin:0;font-size:16px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+.how{flex:1 1 20em;margin:0;font-size:16px;line-height:1.4;color:var(--muted);text-wrap:pretty}
 .desk-head a{display:inline-flex;align-items:center;min-height:44px;font-family:'Abril Fatface','Noto Serif SC',Georgia,serif;font-size:21px;line-height:1.1;color:var(--ink)}
+html:lang(es) .desk-head a{font-size:19px}
 html{scrollbar-gutter:stable}
 .desk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px clamp(20px,2.2vw,40px);padding:6px 0 40px}
 .desk article{min-width:0}

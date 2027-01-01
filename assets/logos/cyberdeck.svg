@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="11" fill="#F5E50B"/>
-<path d="M17 11H8V53H17M47 11H56V53H47" fill="none" stroke="#0D1016" stroke-width="5"/>
-<path fill="#0D1016" d="M20.9 21H25.3V38.6H29.7V43H16.5V38.6H20.9V29.8H16.5V25.4H20.9ZM34 21H47.2V25.4H38.4V38.6H47.2V43H34Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cyberdeck icon">
+<rect width="64" height="64" rx="12" fill="#0D1016"/>
+<path d="M11 11H53V44L44 53H11Z" fill="none" stroke="#F5E50B" stroke-width="4.5"/>
+<path transform="translate(17.45 42.38) scale(0.2909)" d="M96.4 -67.5V-46H87.3Q86.8 -29.9 78.9 -20.1Q70.9 -10.3 58.2 -5.6Q45.5 -0.8 28 1.4Q24.4 -5.8 20.6 -11.6Q16.7 -17.3 11.2 -22.4Q28.5 -22.7 39 -25.1Q49.6 -27.5 55 -32.5Q60.3 -37.6 61.2 -46H39.9V-29.4H13.9V-46H3.6V-67.5H13.9V-76.2H39.9V-67.5H59.3Q58.8 -70.1 57.3 -76.2H83.2L85 -67.5Z" fill="#F5E50B"/>
 </svg>

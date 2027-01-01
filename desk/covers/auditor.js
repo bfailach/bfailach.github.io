@@ -1,6 +1,7 @@
 // 008 The auditor: really audits the page it lies on
 import { t } from '../i18n.js';
 import { Cover, W, H, INK, RED, CYAN, mono, cond, sans, clamp } from './cover.js';
+import { face } from './face.js';
 
 const lum = (c) => {
   const [r, g, b] = (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map((v) => {
@@ -147,6 +148,7 @@ export class AuditorCover extends Cover {
       this.dark = this.night;
     }
     if (this.settle > 0 && (this.settle -= dt) <= 0) this.scan();
+    this.look = ((this.look || 0) + dt) % 3.4;
     this.k += dt / 2.2;
     if (!this.playing && this.k > 4) this.scan();
   }
@@ -184,12 +186,15 @@ export class AuditorCover extends Cover {
     const shown = done ? this.score : Math.round(100 - (100 - this.score) * k);
     g.textBaseline = 'alphabetic';
     g.fillStyle = shown >= 80 ? CYAN : shown >= 45 ? '#FFE14D' : '#FF9C8A';
-    g.font = '290px "Abril Fatface", serif';
-    g.fillText(grade(shown), 424, 624);
-    g.font = cond(120);
-    g.textAlign = 'right';
-    g.fillText(shown, 846, 622);
+    g.font = '268px "Abril Fatface", serif';
+    g.fillText(grade(shown), 420, 616);
     g.textBaseline = 'middle';
+    // the auditor keeps a straight face while it reads, then reacts to the grade
+    face(g, done ? grade(shown) : 'neutral', this.look > 3.25, 639.75, 417.5, 6.25);
+    g.fillStyle = shown >= 80 ? CYAN : shown >= 45 ? '#FFE14D' : '#FF9C8A';
+    g.font = cond(64);
+    g.textAlign = 'right';
+    g.fillText(shown, 846, 668);
     CHECKS.forEach((c, i) => {
       const y = 716 + i * 51,
         on = k > (i + 0.5) / 6,

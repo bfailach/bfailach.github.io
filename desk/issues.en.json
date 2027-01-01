@@ -10,7 +10,7 @@
   "steps": [
    [
     "A report anyone can act on",
-    "Most site checkers speak to specialists. The auditor opens the home page and up to 10 linked pages in a headless browser, and about a minute later gives one report: an overall grade, a score for each area and every problem, worst first. Each problem says what's wrong, why it matters, who it affects and where it was seen, with a before/after fix from a hand-written library of more than 60 entries. Every report has its own share link, and a re-audit shows what got fixed and how each score moved."
+    "Most site checkers speak to specialists. The auditor opens the home page and up to 10 linked pages in a headless browser, and about a minute later gives one report: an overall grade, a score for each area and every problem, worst first. Each problem says what's wrong, why it matters, who it affects and where it was seen, with a before/after fix from a hand-written library of more than 60 entries. Every report has its own share link, downloads as a PDF or Markdown, and comes in English or Spanish. A re-audit shows what got fixed and how each score moved. The auditor itself is a pixel portrait that pulls a face at every grade: delighted at an A, furious at an F."
    ],
    [
     "Four checks in a real browser",
@@ -25,7 +25,7 @@
    "Resolve, then check, then connect.",
    "From The auditor's README, on how its guard proxy keeps audits away from private networks"
   ],
-  "cap1": "Fig. 1 — A report: the grade, four scores and every problem, worst first",
+  "cap1": "Fig. 1 — A report: the grade and the face it earned, four scores and every problem, worst first",
   "cap2": "Fig. 2 — The live log: each check reports in as the audit runs",
   "stats": [
    [
@@ -61,6 +61,10 @@
    [
     "Hosting",
     "Cloud Run service and job"
+   ],
+   [
+    "Languages",
+    "English and Spanish"
    ],
    [
     "Tests",

@@ -4,13 +4,13 @@
   "no": "008",
   "line": "Un revisor de sitios web que explica cada problema y su solución",
   "built": "Next.js + Playwright",
-  "img": "assets/auditor.jpg",
-  "img2": "assets/auditor_log.jpg",
+  "img": "assets/auditor.es.jpg",
+  "img2": "assets/auditor_log.es.jpg",
   "standfirst": "Un revisor de sitios web para quienes no son especialistas: pegas una dirección y un navegador real revisa accesibilidad, rendimiento, seguridad y SEO, y luego explica cada problema con el código que lo corrige.",
   "steps": [
    [
     "Un informe con el que cualquiera puede actuar",
-    "La mayoría de los revisores de sitios le hablan a especialistas. The auditor abre la página de inicio y hasta 10 páginas enlazadas en un navegador sin interfaz, y en cerca de un minuto entrega un solo informe: una nota general, un puntaje por área y cada problema, del más grave al más leve. Cada problema dice qué está mal, por qué importa, a quién afecta y dónde se vio, con una corrección de antes y después tomada de una biblioteca escrita a mano de más de 60 entradas. Cada informe tiene su propio enlace para compartir, y una nueva auditoría muestra qué se corrigió y cómo cambió cada puntaje."
+    "La mayoría de los revisores de sitios le hablan a especialistas. The auditor abre la página de inicio y hasta 10 páginas enlazadas en un navegador sin interfaz, y en cerca de un minuto entrega un solo informe: una nota general, un puntaje por área y cada problema, del más grave al más leve. Cada problema dice qué está mal, por qué importa, a quién afecta y dónde se vio, con una corrección de antes y después tomada de una biblioteca escrita a mano de más de 60 entradas. Cada informe tiene su propio enlace para compartir, se descarga en PDF o Markdown y está en español o inglés. Una nueva auditoría muestra qué se corrigió y cómo cambió cada puntaje. El auditor es un retrato de píxeles que le pone cara a cada nota: feliz con una A, furioso con una F."
    ],
    [
     "Cuatro revisiones en un navegador real",
@@ -25,7 +25,7 @@
    "Resolver, luego revisar, luego conectar.",
    "Del README de The auditor, sobre cómo su proxy guardián mantiene las auditorías lejos de las redes privadas"
   ],
-  "cap1": "Fig. 1 — Un informe: la nota, cuatro puntajes y cada problema, del más grave al más leve",
+  "cap1": "Fig. 1 — Un informe: la nota y la cara que se ganó, cuatro puntajes y cada problema, del más grave al más leve",
   "cap2": "Fig. 2 — El registro en vivo: cada revisión informa mientras corre la auditoría",
   "stats": [
    [
@@ -61,6 +61,10 @@
    [
     "Alojamiento",
     "Servicio y job en Cloud Run"
+   ],
+   [
+    "Idiomas",
+    "Español e inglés"
    ],
    [
     "Pruebas",

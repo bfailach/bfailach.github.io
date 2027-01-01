@@ -2,19 +2,19 @@
 // for the one cover that is running. The 3D code (hand.js) loads once the page has settled and
 // draws only while a magazine is in the reader's hands.
 import { lang, t } from './i18n.js';
+import { OrbishCover } from './covers/orbish.js';
 import { AuditorCover } from './covers/auditor.js';
 import { EntreLineasCover } from './covers/entrelineas.js';
 import { ChimedesCover } from './covers/chimedes.js';
 import { GuajiraguaCover } from './covers/guajiragua.js';
-import { BattiolabCover } from './covers/battiolab.js';
 
 // Parkway's cover is itself a 3D scene, so it comes with hand.js and rests as an image.
 const COVERS = {
+  orbish: OrbishCover,
   auditor: AuditorCover,
   entrelineas: EntreLineasCover,
   chimedes: ChimedesCover,
   guajiragua: GuajiraguaCover,
-  battiolab: BattiolabCover,
 };
 const FONTS = [
   '316px "Abril Fatface"',

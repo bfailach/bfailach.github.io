@@ -2,6 +2,26 @@
 export const lang = (document.documentElement.lang || 'en').slice(0, 2);
 
 const ES = {
+  // Orbish
+  'LANGUAGE TUTOR': 'TUTOR DE IDIOMAS',
+  'One word in the sentence is wrong. Tap it, and Orby puts it right.': 'Una palabra de la frase está mal. Tócala y Orby la corrige.',
+  'Next sentence': 'Frase siguiente',
+  '{word}: press if this is the wrong word': '{word}: presiona si esta es la palabra equivocada',
+  '{word} is right. Try another word.': '{word} está bien. Prueba con otra palabra.',
+  'PUT RIGHT': 'CORREGIDA',
+  'FIND THE SLIP': 'BUSCA EL ERROR',
+  '{n} FIXED': ({ n }) => `${n} ${n === 1 ? 'CORREGIDA' : 'CORREGIDAS'}`,
+  'TAP A WORD': 'TOCA UNA',
+  'Last night I went to the cinema.': 'Anoche fui al cine.',
+  'Andare takes essere in the past.': 'Andare lleva essere en el pasado.',
+  'My sister is twenty.': 'Mi hermana tiene veinte años.',
+  'In French you have your years: avoir.': 'En francés los años se tienen: avoir.',
+  'I have two cats.': 'Tengo dos gatos.',
+  'Before a measure word, two is 两.': 'Antes de un clasificador, dos es 两.',
+  'I have a dog called Pepe.': 'Tengo un perro que se llama Pepe.',
+  'Cane is masculine: un cane.': 'Cane es masculino: un cane.',
+  'I ate an apple.': 'Me comí una manzana.',
+  'Manger takes avoir in the past.': 'Manger lleva avoir en el pasado.',
   // what each project is
   'WEBSITE CHECKER': 'REVISOR WEB',
   'BOOK MARKET': 'MERCADO DE LIBROS',
@@ -158,6 +178,26 @@ const ES = {
 };
 
 const ZH = {
+  // Orbish
+  'LANGUAGE TUTOR': '口语老师',
+  'One word in the sentence is wrong. Tap it, and Orby puts it right.': '句子里有一个词用错了。点一下，Orby 就会改正它。',
+  'Next sentence': '下一句',
+  '{word}: press if this is the wrong word': '{word}：如果这个词用错了，请按下',
+  '{word} is right. Try another word.': '{word} 没有错。再试试别的词。',
+  'PUT RIGHT': '已改正',
+  'FIND THE SLIP': '找出错误',
+  '{n} FIXED': '已改正 {n} 句',
+  'TAP A WORD': '点一个词',
+  'Last night I went to the cinema.': '昨晚我去了电影院。',
+  'Andare takes essere in the past.': 'Andare 的过去时要用 essere。',
+  'My sister is twenty.': '我妹妹二十岁。',
+  'In French you have your years: avoir.': '法语用 avoir 来说年龄。',
+  'I have two cats.': '我有两只猫。',
+  'Before a measure word, two is 两.': '量词前面用“两”，不用“二”。',
+  'I have a dog called Pepe.': '我有一只叫 Pepe 的狗。',
+  'Cane is masculine: un cane.': 'Cane 是阳性名词：un cane。',
+  'I ate an apple.': '我吃了一个苹果。',
+  'Manger takes avoir in the past.': 'Manger 的过去时要用 avoir。',
   // what each project is
   'WEBSITE CHECKER': '网站检查',
   'BOOK MARKET': '图书市场',

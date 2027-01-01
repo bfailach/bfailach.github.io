@@ -59,15 +59,15 @@ const tick = () => {
 tick();
 setInterval(tick, 1000);
 
-const counts = { all: 8, business: 3, data: 1, creative: 2, security: 2 };
+const count = (f) => document.querySelectorAll(f === 'all' ? '[data-cat]' : `[data-cat="${f}"]`).length;
 const fb = document.querySelectorAll('[data-filter]');
 const pick = (f) => {
   fb.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));
   document.querySelectorAll('[data-cat]').forEach((c) => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
-  document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(counts[f]); });
+  document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(count(f)); });
 };
 fb.forEach((x) => x.addEventListener('click', () => pick(x.dataset.filter)));
-document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(counts.all); });
+document.querySelectorAll('[data-count]').forEach((s) => { s.textContent = L.showing(count('all')); });
 
 const leaf = document.getElementById('leaf');
 if (leaf) {

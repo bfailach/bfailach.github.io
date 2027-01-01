@@ -8,6 +8,7 @@
   const API = 'https://api.github.com/';
   // repository: [name, article, publishes versions]
   const PROJECTS = {
+    Orbish: ['Orbish', 'orbish', true],
     'The-auditor': ['The auditor', 'auditor'],
     'Entre-lineas': ['Entre líneas', 'entrelineas'],
     Tollgate: ['Tollgate', 'tollgate'],

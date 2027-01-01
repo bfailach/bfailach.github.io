@@ -10,6 +10,7 @@ const $ = (s) => document.querySelector(s),
   root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const LOOK = {
+  orbish: { bg: '#C4257E', big: '#FFF0E2', text: '#ffffff', edge: '#86175a' },
   auditor: { bg: '#4A2DC9', big: '#FFE14D', text: '#ffffff', edge: '#33208c' },
   entrelineas: { bg: '#1F3FA8', big: '#F4EEDD', text: '#ffffff', edge: '#cfc7b0' },
   tollgate: { bg: '#F2C230', big: '#D42A1A', text: '#161616', edge: '#b98f12' },

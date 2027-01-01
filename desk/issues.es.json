@@ -1,4 +1,87 @@
 {
+ "orbish": {
+  "name": "Orbish",
+  "no": "009",
+  "line": "Aprende un idioma hablándolo, en tu propio PC",
+  "built": "Electron + Ollama",
+  "img": "assets/orbish.jpg",
+  "img2": "assets/orbish_lessons.jpg",
+  "standfirst": "Una app de Windows para aprender italiano, francés o mandarín conversando. Tú hablas, Orby responde en voz alta a tu nivel, y el modelo, las voces y el reconocimiento de voz corren en tu propio PC.",
+  "steps": [
+   [
+    "Alguien con quien hablar",
+    "Hablar es la parte de un idioma más difícil de practicar a solas: hace falta alguien con paciencia que responda. En Orbish ese alguien es Orby, una esfera de vidrio con cara de píxeles. Hablas de lo que quieras, o representas una situación como pedir el almuerzo o resolver un problema con el hotel, y Orby contesta en voz alta. Si tu frase tenía un error, las palabras equivocadas se tachan, las correctas aparecen al lado y una línea dice por qué. Después puedes decirla otra vez."
+   ],
+   [
+    "Tres modelos en un solo PC",
+    "Cada respuesta pasa por tres modelos. Parakeet Ultra, o SenseVoice para el mandarín, convierte tu voz en texto. Gemma 4, a través de Ollama, corrige la frase y escribe la respuesta. Supertonic 3, o Kokoro para el mandarín, la dice en voz alta, empezando por la primera frase mientras el resto todavía se escribe. Internet solo se usa para las descargas, así que no hay cuenta, clave ni pago, y nada de lo que dices sale del PC. La app es JavaScript puro en Electron, sin paso de compilación, y Orby se renderizó de antemano para dejarle la tarjeta gráfica al modelo de lenguaje."
+   ],
+   [
+    "Un curso alrededor de la conversación",
+    "Las lecciones son un mapa: un camino con ocho lecciones por nivel, de A0 a B2, y ramas para los temas que te gustan. Cada idioma tiene además sesenta historias cortas para oír, seguir leyendo y volver a contar con tus palabras. Lo que aprendes regresa en tarjetas a los 1, 3, 7, 16, 35 y 80 días, y las respondes en voz alta. Orby recuerda lo duradero sobre ti, te pregunta cómo te fue y olvida lo que le pidas."
+   ]
+  ],
+  "quote": [
+   "Toma una corrección como un buen consejo, no como un reglamento.",
+   "Del README de Orbish, sobre los límites de un modelo de este tamaño"
+  ],
+  "cap1": "Fig. 1 — Un error tachado, la palabra correcta al lado y una línea que dice por qué",
+  "cap2": "Fig. 2 — Las lecciones son un mapa: un camino, con ramas para los temas que te gustan",
+  "stats": [
+   [
+    "3",
+    "modelos de IA, todos en tu PC"
+   ],
+   [
+    "40",
+    "lecciones de A0 a B2"
+   ],
+   [
+    "180",
+    "historias para oír y volver a contar"
+   ]
+  ],
+  "specs": [
+   [
+    "Hecho",
+    "En solitario, dic. 2026"
+   ],
+   [
+    "App",
+    "Electron, JavaScript"
+   ],
+   [
+    "Piensa",
+    "Gemma 4 con Ollama"
+   ],
+   [
+    "Escucha",
+    "Parakeet Ultra, SenseVoice"
+   ],
+   [
+    "Habla",
+    "Supertonic 3, Kokoro"
+   ],
+   [
+    "Corre en",
+    "Windows, con tarjeta gráfica"
+   ],
+   [
+    "Licencia",
+    "AGPL-3.0"
+   ]
+  ],
+  "links": [
+   [
+    "Download",
+    "https://github.com/bfailach/Orbish/releases/latest"
+   ]
+  ],
+  "meta": [
+   "N.º 009 · Creativo",
+   "dic. 2026"
+  ]
+ },
  "auditor": {
   "name": "The auditor",
   "no": "008",
